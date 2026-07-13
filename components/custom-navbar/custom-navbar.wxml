@@ -1,0 +1,23 @@
+<!-- components/custom-navbar/custom-navbar.wxml -->
+<view class="navbar" style="height: {{navbarHeight}}px; background-color: {{backgroundColor}}">
+  <!-- 左侧区域 -->
+  <view class="navbar-left" style="height: {{menuButtonHeight}}px; line-height: {{menuButtonHeight}}px;">
+    <view wx:if="{{showBack}}" class="back-btn" bindtap="handleBack">
+      <text class="back-icon"></text>
+    </view>
+    <slot name="left"></slot>
+  </view>
+  
+  <!-- 中间标题 -->
+  <view class="navbar-center">
+    <text class="navbar-title" style="font-size: {{titleSize}}px; color: {{titleColor}}">{{title}}</text>
+  </view>
+  
+  <!-- 右侧区域 -->
+  <view class="navbar-right" style="height: {{menuButtonHeight}}px; line-height: {{menuButtonHeight}}px;">
+    <slot name="right"></slot>
+  </view>
+</view>
+
+<!-- 占位符，用于页面内容避开导航栏 -->
+<view class="navbar-placeholder" style="height: {{navbarHeight}}px;"></view>

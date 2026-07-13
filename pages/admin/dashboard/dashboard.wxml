@@ -1,0 +1,80 @@
+<view class="dashboard-container">
+  <!-- 页面内容 -->
+  <view class="page-content">
+    <view class="header">
+      <view class="header-top">
+        <text class="title">数据概览</text>
+      </view>
+      <text class="welcome">欢迎，{{adminInfo.name ? adminInfo.name : '管理员'}}</text>
+      <view class="user-actions">
+        <button class="action-button profile" bindtap="onProfile">个人中心</button>
+        <button class="action-button change-password" bindtap="onChangePassword">修改密码</button>
+        <button class="action-button logout" bindtap="onLogout">退出</button>
+      </view>
+    </view>
+    
+    <!-- 统计卡片 -->
+    <view class="stats-container" style="opacity: {{animations.stats ? 1 : 0}}; transform: {{animations.stats ? 'translateY(0)' : 'translateY(20rpx)'}}; transition: all 0.5s ease;">
+      <view class="stat-card">
+        <text class="stat-value">{{dashboardData.totalUsers || 0}}</text>
+        <text class="stat-label">总用户数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{dashboardData.todayOrders || 0}}</text>
+        <text class="stat-label">今日订单</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{dashboardData.monthEmergencies || 0}}</text>
+        <text class="stat-label">本月求助</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{dashboardData.pendingItems || 0}}</text>
+        <text class="stat-label">待处理</text>
+      </view>
+    </view>
+    
+    <!-- 最新动态 -->
+    <view class="latest-section" style="opacity: {{animations.emergencies ? 1 : 0}}; transform: {{animations.emergencies ? 'translateY(0)' : 'translateY(20rpx)'}}; transition: all 0.5s ease;">
+      <text class="section-title">最新求助</text>
+      <view class="latest-list">
+        <view wx:for="{{dashboardData.latestEmergencies || []}}" wx:key="index" class="latest-item">
+          <view class="item-content">
+            <text class="item-user">{{item.userInfo.nickName || item.elderName || '用户'}}</text>
+            <text class="item-time">{{item.createdAt ? formatTime(item.createdAt) : ''}}</text>
+          </view>
+          <view class="item-status">
+            <text class="status-text {{item.status === 'pending' ? 'status-warning' : item.status === 'processing' ? 'status-info' : 'status-success'}}">
+              {{item.status === 'pending' ? '待响应' : item.status === 'processing' ? '处理中' : '已解决'}}
+            </text>
+          </view>
+        </view>
+        <view wx:if="{{!(dashboardData.latestEmergencies && dashboardData.latestEmergencies.length > 0)}}" class="empty-state">
+          <text>暂无最新求助</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="latest-section" style="opacity: {{animations.orders ? 1 : 0}}; transform: {{animations.orders ? 'translateY(0)' : 'translateY(20rpx)'}}; transition: all 0.5s ease;">
+      <text class="section-title">最新订单</text>
+      <view class="latest-list">
+        <view wx:for="{{dashboardData.latestOrders || []}}" wx:key="index" class="latest-item">
+          <view class="item-content">
+            <text class="item-user">{{item.userName || '用户'}}</text>
+            <text class="item-service">{{item.serviceType || '服务'}}</text>
+          </view>
+          <view class="item-status">
+            <text class="status-text {{item.status === 'pending' ? 'status-warning' : item.status === 'processing' ? 'status-info' : item.status === 'completed' ? 'status-success' : 'status-default'}}">
+              {{item.status === 'pending' ? '待处理' : item.status === 'processing' ? '处理中' : item.status === 'completed' ? '已完成' : '已取消'}}
+            </text>
+          </view>
+        </view>
+        <view wx:if="{{!(dashboardData.latestOrders && dashboardData.latestOrders.length > 0)}}" class="empty-state">
+          <text>暂无最新订单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+</view>

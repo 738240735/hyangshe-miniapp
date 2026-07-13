@@ -1,0 +1,15 @@
+{
+  "name": "sendSOS",
+  "version": "1.0.0",
+  "description": "发送紧急求助",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.3.0"
+  }
+}

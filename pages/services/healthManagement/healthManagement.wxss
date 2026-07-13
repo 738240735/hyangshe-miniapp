@@ -1,0 +1,1506 @@
+/* pages/healthManagement/healthManagement.wxss */
+.container {
+  padding: 20rpx 20rpx 180rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* 加载动画 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #4CAF50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+  box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.2);
+}
+
+.loading-text {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 通用卡片样式 */
+.section-card {
+  background-color: white;
+  border-radius: 20rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.section-card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.12);
+}
+
+/* 健康数据录入 */
+.health-input-section {
+  margin-bottom: 0;
+}
+
+.health-form {
+  padding: 36rpx;
+}
+
+.form-item {
+  margin-bottom: 36rpx;
+  position: relative;
+}
+
+.form-label {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 18rpx;
+  color: #333;
+  display: block;
+}
+
+.form-input {
+  font-size: 16px;
+  padding: 0 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 90rpx;
+  line-height: 90rpx;
+  border: 2rpx solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #4CAF50;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 8rpx rgba(76, 175, 80, 0.1);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  margin-top: 36rpx;
+  box-shadow: 0 6rpx 16rpx rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.4);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* 测试按钮 */
+.test-btn {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(33, 150, 243, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.test-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.test-btn:hover::before {
+  left: 100%;
+}
+
+.test-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(33, 150, 243, 0.4);
+}
+
+.test-btn:active {
+  transform: scale(0.98);
+}
+
+/* 用药管理 */
+.medication-section {
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  padding: 36rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  gap: 16rpx;
+}
+
+.section-icon {
+  font-size: 24rpx;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.add-btn {
+  padding: 12rpx 28rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  border-radius: 20rpx;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+  margin-left: auto;
+}
+
+.add-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(76, 175, 80, 0.4);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+.medication-list {
+  padding: 0 36rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.medication-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.medication-item:hover {
+  border-color: rgba(76, 175, 80, 0.2);
+  background-color: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.medication-info {
+  flex: 1;
+  margin-right: 24rpx;
+}
+
+.medication-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+  color: #333;
+  line-height: 1.4;
+}
+
+.medication-time {
+  font-size: 14px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.medication-time::before {
+  content: '🕒';
+  font-size: 14px;
+}
+
+.medication-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16rpx;
+}
+
+.reminder-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6rpx;
+}
+
+.toggle-btn {
+  width: 80rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2rpx 4rpx rgba(0,0,0,0.1);
+}
+
+.toggle-btn:hover {
+  box-shadow: inset 0 2rpx 4rpx rgba(0,0,0,0.1), 0 0 12rpx rgba(76, 175, 80, 0.3);
+}
+
+.toggle-circle {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+
+.toggle-btn:hover .toggle-circle {
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.3);
+}
+
+.toggle-label {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.delete-btn {
+  padding: 10rpx 20rpx;
+  background-color: #f9f9f9;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 13px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #ffebee;
+  border-color: #ffcdd2;
+  color: #d32f2f;
+}
+
+.delete-btn:active {
+  background-color: #ef5350;
+  color: white;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 36rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 24rpx;
+  animation: bounce 2s infinite;
+}
+
+.empty-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.empty-subtext {
+  font-size: 14px;
+  color: #999;
+  line-height: 1.5;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20rpx); }
+  60% { transform: translateY(-10rpx); }
+}
+
+/* 添加用药表单 */
+.add-medication-form {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(10rpx);
+}
+
+.add-medication-container {
+  background-color: white;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 560rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.2);
+  overflow: hidden;
+  animation: formSlideUp 0.3s ease;
+}
+
+@keyframes formSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.form-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 24px;
+  color: #666;
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+  transform: rotate(90deg);
+}
+
+.form-content {
+  padding: 36rpx;
+}
+
+/* 健康记录 */
+.health-records-section {
+  margin-bottom: 0;
+}
+
+.health-records-list {
+  padding: 0 36rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.health-record-item {
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.health-record-item:hover {
+  border-color: rgba(76, 175, 80, 0.2);
+  background-color: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.record-header {
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-time {
+  font-size: 13px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.record-time::before {
+  content: '📅';
+  font-size: 13px;
+}
+
+.record-content {
+  display: flex;
+  gap: 24rpx;
+  flex-wrap: wrap;
+}
+
+.record-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 16rpx;
+  flex: 1;
+  min-width: 160rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  border: 2rpx solid transparent;
+}
+
+.record-item:hover {
+  border-color: #4CAF50;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.1);
+  transform: translateY(-2rpx);
+}
+
+.record-label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.record-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #4CAF50;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* 动画效果 */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 320px) {
+  .container {
+    padding: 16rpx 16rpx 180rpx;
+  }
+  
+  .section-card {
+    margin-bottom: 20rpx;
+  }
+  
+  .loading-container {
+    padding: 100rpx 0;
+  }
+  
+  .loading-spinner {
+    width: 50rpx;
+    height: 50rpx;
+    border-width: 5rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .loading-text {
+    font-size: 14px;
+  }
+  
+  .health-form,
+  .form-content {
+    padding: 24rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 28rpx;
+  }
+  
+  .form-label {
+    font-size: 14px;
+    margin-bottom: 14rpx;
+  }
+  
+  .form-input {
+    font-size: 14px;
+    height: 80rpx;
+    padding: 0 20rpx;
+  }
+  
+  .submit-btn {
+    font-size: 16px;
+    padding: 24rpx;
+    margin-top: 28rpx;
+  }
+  
+  .test-btn {
+    font-size: 14px;
+    padding: 16rpx;
+    margin-top: 16rpx;
+  }
+  
+  .section-header {
+    padding: 24rpx;
+  }
+  
+  .section-title {
+    font-size: 16px;
+  }
+  
+  .add-btn {
+    padding: 10rpx 24rpx;
+    font-size: 12px;
+  }
+  
+  .medication-list,
+  .health-records-list {
+    padding: 0 24rpx 24rpx;
+    gap: 20rpx;
+  }
+  
+  .medication-item,
+  .health-record-item {
+    padding: 20rpx;
+  }
+  
+  .medication-name {
+    font-size: 16px;
+    margin-bottom: 10rpx;
+  }
+  
+  .medication-time {
+    font-size: 12px;
+  }
+  
+  .toggle-btn {
+    width: 70rpx;
+    height: 40rpx;
+  }
+  
+  .toggle-circle {
+    width: 32rpx;
+    height: 32rpx;
+  }
+  
+  .toggle-label {
+    font-size: 12px;
+  }
+  
+  .delete-btn {
+    padding: 8rpx 16rpx;
+    font-size: 12px;
+  }
+  
+  .empty-state {
+    padding: 60rpx 24rpx;
+  }
+  
+  .empty-icon {
+    font-size: 56rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .empty-text {
+    font-size: 14px;
+    margin-bottom: 10rpx;
+  }
+  
+  .empty-subtext {
+    font-size: 12px;
+  }
+  
+  .add-medication-container {
+    width: 95%;
+  }
+  
+  .form-header {
+    padding: 30rpx;
+  }
+  
+  .form-title {
+    font-size: 18px;
+  }
+  
+  .close-btn {
+    width: 36rpx;
+    height: 36rpx;
+    font-size: 20px;
+  }
+  
+  .record-header {
+    margin-bottom: 20rpx;
+    padding-bottom: 16rpx;
+  }
+  
+  .record-time {
+    font-size: 11px;
+  }
+  
+  .record-content {
+    gap: 12rpx;
+  }
+  
+  .record-item {
+    min-width: 120rpx;
+    padding: 16rpx;
+  }
+  
+  .record-label {
+    font-size: 12px;
+    margin-bottom: 10rpx;
+  }
+  
+  .record-value {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  .container {
+    padding: 18rpx 18rpx 180rpx;
+  }
+  
+  .section-card {
+    margin-bottom: 24rpx;
+  }
+  
+  .loading-container {
+    padding: 110rpx 0;
+  }
+  
+  .loading-spinner {
+    width: 55rpx;
+    height: 55rpx;
+    border-width: 5rpx;
+    margin-bottom: 26rpx;
+  }
+  
+  .loading-text {
+    font-size: 15px;
+  }
+  
+  .health-form,
+  .form-content {
+    padding: 28rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 32rpx;
+  }
+  
+  .form-label {
+    font-size: 15px;
+    margin-bottom: 16rpx;
+  }
+  
+  .form-input {
+    font-size: 15px;
+    height: 85rpx;
+    padding: 0 22rpx;
+  }
+  
+  .submit-btn {
+    font-size: 17px;
+    padding: 26rpx;
+    margin-top: 32rpx;
+  }
+  
+  .test-btn {
+    font-size: 15px;
+    padding: 18rpx;
+    margin-top: 18rpx;
+  }
+  
+  .section-header {
+    padding: 28rpx;
+  }
+  
+  .section-title {
+    font-size: 17px;
+  }
+  
+  .add-btn {
+    padding: 11rpx 26rpx;
+    font-size: 13px;
+  }
+  
+  .medication-list,
+  .health-records-list {
+    padding: 0 28rpx 28rpx;
+    gap: 22rpx;
+  }
+  
+  .medication-item,
+  .health-record-item {
+    padding: 24rpx;
+  }
+  
+  .medication-name {
+    font-size: 17px;
+    margin-bottom: 11rpx;
+  }
+  
+  .medication-time {
+    font-size: 13px;
+  }
+  
+  .toggle-btn {
+    width: 75rpx;
+    height: 42rpx;
+  }
+  
+  .toggle-circle {
+    width: 34rpx;
+    height: 34rpx;
+  }
+  
+  .toggle-label {
+    font-size: 13px;
+  }
+  
+  .delete-btn {
+    padding: 9rpx 18rpx;
+    font-size: 13px;
+  }
+  
+  .empty-state {
+    padding: 70rpx 28rpx;
+  }
+  
+  .empty-icon {
+    font-size: 60rpx;
+    margin-bottom: 22rpx;
+  }
+  
+  .empty-text {
+    font-size: 15px;
+    margin-bottom: 11rpx;
+  }
+  
+  .empty-subtext {
+    font-size: 13px;
+  }
+  
+  .add-medication-container {
+    width: 90%;
+  }
+  
+  .form-header {
+    padding: 34rpx;
+  }
+  
+  .form-title {
+    font-size: 19px;
+  }
+  
+  .close-btn {
+    width: 38rpx;
+    height: 38rpx;
+    font-size: 22px;
+  }
+  
+  .record-header {
+    margin-bottom: 22rpx;
+    padding-bottom: 18rpx;
+  }
+  
+  .record-time {
+    font-size: 12px;
+  }
+  
+  .record-content {
+    gap: 14rpx;
+  }
+  
+  .record-item {
+    min-width: 130rpx;
+    padding: 18rpx;
+  }
+  
+  .record-label {
+    font-size: 13px;
+    margin-bottom: 11rpx;
+  }
+  
+  .record-value {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  .container {
+    padding: 20rpx 20rpx 180rpx;
+  }
+  
+  .section-card {
+    margin-bottom: 26rpx;
+  }
+  
+  .loading-container {
+    padding: 120rpx 0;
+  }
+  
+  .loading-spinner {
+    width: 60rpx;
+    height: 60rpx;
+    border-width: 6rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .loading-text {
+    font-size: 16px;
+  }
+  
+  .health-form,
+  .form-content {
+    padding: 32rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 36rpx;
+  }
+  
+  .form-label {
+    font-size: 16px;
+    margin-bottom: 18rpx;
+  }
+  
+  .form-input {
+    font-size: 16px;
+    height: 90rpx;
+    padding: 0 24rpx;
+  }
+  
+  .submit-btn {
+    font-size: 18px;
+    padding: 28rpx;
+    margin-top: 36rpx;
+  }
+  
+  .test-btn {
+    font-size: 16px;
+    padding: 20rpx;
+    margin-top: 20rpx;
+  }
+  
+  .section-header {
+    padding: 32rpx;
+  }
+  
+  .section-title {
+    font-size: 18px;
+  }
+  
+  .add-btn {
+    padding: 12rpx 28rpx;
+    font-size: 14px;
+  }
+  
+  .medication-list,
+  .health-records-list {
+    padding: 0 32rpx 32rpx;
+    gap: 24rpx;
+  }
+  
+  .medication-item,
+  .health-record-item {
+    padding: 28rpx;
+  }
+  
+  .medication-name {
+    font-size: 18px;
+    margin-bottom: 12rpx;
+  }
+  
+  .medication-time {
+    font-size: 14px;
+  }
+  
+  .toggle-btn {
+    width: 80rpx;
+    height: 44rpx;
+  }
+  
+  .toggle-circle {
+    width: 36rpx;
+    height: 36rpx;
+  }
+  
+  .toggle-label {
+    font-size: 13px;
+  }
+  
+  .delete-btn {
+    padding: 10rpx 20rpx;
+    font-size: 13px;
+  }
+  
+  .empty-state {
+    padding: 80rpx 32rpx;
+  }
+  
+  .empty-icon {
+    font-size: 64rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .empty-text {
+    font-size: 16px;
+    margin-bottom: 12rpx;
+  }
+  
+  .empty-subtext {
+    font-size: 14px;
+  }
+  
+  .add-medication-container {
+    width: 85%;
+  }
+  
+  .form-header {
+    padding: 36rpx;
+  }
+  
+  .form-title {
+    font-size: 20px;
+  }
+  
+  .close-btn {
+    width: 40rpx;
+    height: 40rpx;
+    font-size: 24px;
+  }
+  
+  .record-header {
+    margin-bottom: 24rpx;
+    padding-bottom: 20rpx;
+  }
+  
+  .record-time {
+    font-size: 13px;
+  }
+  
+  .record-content {
+    gap: 16rpx;
+  }
+  
+  .record-item {
+    min-width: 140rpx;
+    padding: 20rpx;
+  }
+  
+  .record-label {
+    font-size: 14px;
+    margin-bottom: 12rpx;
+  }
+  
+  .record-value {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 767px) {
+  .container {
+    padding: 22rpx 22rpx 180rpx;
+  }
+  
+  .section-card {
+    margin-bottom: 28rpx;
+  }
+  
+  .loading-container {
+    padding: 130rpx 0;
+  }
+  
+  .loading-spinner {
+    width: 65rpx;
+    height: 65rpx;
+    border-width: 6rpx;
+    margin-bottom: 32rpx;
+  }
+  
+  .loading-text {
+    font-size: 17px;
+  }
+  
+  .health-form,
+  .form-content {
+    padding: 36rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 40rpx;
+  }
+  
+  .form-label {
+    font-size: 17px;
+    margin-bottom: 20rpx;
+  }
+  
+  .form-input {
+    font-size: 17px;
+    height: 95rpx;
+    padding: 0 26rpx;
+  }
+  
+  .submit-btn {
+    font-size: 19px;
+    padding: 30rpx;
+    margin-top: 40rpx;
+  }
+  
+  .test-btn {
+    font-size: 17px;
+    padding: 22rpx;
+    margin-top: 22rpx;
+  }
+  
+  .section-header {
+    padding: 36rpx;
+  }
+  
+  .section-title {
+    font-size: 19px;
+  }
+  
+  .add-btn {
+    padding: 13rpx 30rpx;
+    font-size: 15px;
+  }
+  
+  .medication-list,
+  .health-records-list {
+    padding: 0 36rpx 36rpx;
+    gap: 26rpx;
+  }
+  
+  .medication-item,
+  .health-record-item {
+    padding: 32rpx;
+  }
+  
+  .medication-name {
+    font-size: 19px;
+    margin-bottom: 13rpx;
+  }
+  
+  .medication-time {
+    font-size: 15px;
+  }
+  
+  .toggle-btn {
+    width: 85rpx;
+    height: 46rpx;
+  }
+  
+  .toggle-circle {
+    width: 38rpx;
+    height: 38rpx;
+  }
+  
+  .toggle-label {
+    font-size: 14px;
+  }
+  
+  .delete-btn {
+    padding: 11rpx 22rpx;
+    font-size: 14px;
+  }
+  
+  .empty-state {
+    padding: 90rpx 36rpx;
+  }
+  
+  .empty-icon {
+    font-size: 68rpx;
+    margin-bottom: 26rpx;
+  }
+  
+  .empty-text {
+    font-size: 17px;
+    margin-bottom: 13rpx;
+  }
+  
+  .empty-subtext {
+    font-size: 15px;
+  }
+  
+  .add-medication-container {
+    width: 80%;
+  }
+  
+  .form-header {
+    padding: 40rpx;
+  }
+  
+  .form-title {
+    font-size: 21px;
+  }
+  
+  .close-btn {
+    width: 42rpx;
+    height: 42rpx;
+    font-size: 26px;
+  }
+  
+  .record-header {
+    margin-bottom: 26rpx;
+    padding-bottom: 22rpx;
+  }
+  
+  .record-time {
+    font-size: 14px;
+  }
+  
+  .record-content {
+    gap: 18rpx;
+  }
+  
+  .record-item {
+    min-width: 150rpx;
+    padding: 22rpx;
+  }
+  
+  .record-label {
+    font-size: 15px;
+    margin-bottom: 13rpx;
+  }
+  
+  .record-value {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 24rpx 24rpx 180rpx;
+  }
+  
+  .section-card {
+    margin-bottom: 30rpx;
+  }
+  
+  .loading-container {
+    padding: 140rpx 0;
+  }
+  
+  .loading-spinner {
+    width: 70rpx;
+    height: 70rpx;
+    border-width: 7rpx;
+    margin-bottom: 36rpx;
+  }
+  
+  .loading-text {
+    font-size: 18px;
+  }
+  
+  .health-form,
+  .form-content {
+    padding: 40rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 44rpx;
+  }
+  
+  .form-label {
+    font-size: 18px;
+    margin-bottom: 22rpx;
+  }
+  
+  .form-input {
+    font-size: 18px;
+    height: 100rpx;
+    padding: 0 28rpx;
+  }
+  
+  .submit-btn {
+    font-size: 20px;
+    padding: 32rpx;
+    margin-top: 44rpx;
+  }
+  
+  .test-btn {
+    font-size: 18px;
+    padding: 24rpx;
+    margin-top: 24rpx;
+  }
+  
+  .section-header {
+    padding: 40rpx;
+  }
+  
+  .section-title {
+    font-size: 20px;
+  }
+  
+  .add-btn {
+    padding: 14rpx 32rpx;
+    font-size: 16px;
+  }
+  
+  .medication-list,
+  .health-records-list {
+    padding: 0 40rpx 40rpx;
+    gap: 28rpx;
+  }
+  
+  .medication-item,
+  .health-record-item {
+    padding: 36rpx;
+  }
+  
+  .medication-name {
+    font-size: 20px;
+    margin-bottom: 14rpx;
+  }
+  
+  .medication-time {
+    font-size: 16px;
+  }
+  
+  .toggle-btn {
+    width: 90rpx;
+    height: 48rpx;
+  }
+  
+  .toggle-circle {
+    width: 40rpx;
+    height: 40rpx;
+  }
+  
+  .toggle-label {
+    font-size: 15px;
+  }
+  
+  .delete-btn {
+    padding: 12rpx 24rpx;
+    font-size: 15px;
+  }
+  
+  .empty-state {
+    padding: 100rpx 40rpx;
+  }
+  
+  .empty-icon {
+    font-size: 72rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .empty-text {
+    font-size: 18px;
+    margin-bottom: 14rpx;
+  }
+  
+  .empty-subtext {
+    font-size: 16px;
+  }
+  
+  .add-medication-container {
+    width: 75%;
+  }
+  
+  .form-header {
+    padding: 44rpx;
+  }
+  
+  .form-title {
+    font-size: 22px;
+  }
+  
+  .close-btn {
+    width: 44rpx;
+    height: 44rpx;
+    font-size: 28px;
+  }
+  
+  .record-header {
+    margin-bottom: 28rpx;
+    padding-bottom: 24rpx;
+  }
+  
+  .record-time {
+    font-size: 15px;
+  }
+  
+  .record-content {
+    gap: 20rpx;
+  }
+  
+  .record-item {
+    min-width: 160rpx;
+    padding: 24rpx;
+  }
+  
+  .record-label {
+    font-size: 16px;
+    margin-bottom: 14rpx;
+  }
+  
+  .record-value {
+    font-size: 22px;
+  }
+}
+
+/* 深色模式支持（预留） */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  }
+  
+  .section-card {
+    background-color: #2d2d2d;
+    box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.3);
+  }
+  
+  .section-header {
+    background: linear-gradient(135deg, #333333 0%, #404040 100%);
+    border-bottom-color: #444;
+  }
+  
+  .section-title,
+  .form-title,
+  .medication-name {
+    color: #fff;
+  }
+  
+  .form-input {
+    background-color: #333;
+    color: #fff;
+    border-color: #444;
+  }
+  
+  .form-input:focus {
+    border-color: #4CAF50;
+    background-color: #3a3a3a;
+  }
+  
+  .medication-item,
+  .health-record-item,
+  .record-item {
+    background-color: #333;
+    border-color: #444;
+  }
+  
+  .medication-time,
+  .toggle-label,
+  .record-label,
+  .record-time {
+    color: #ccc;
+  }
+  
+  .add-medication-container {
+    background-color: #2d2d2d;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.5);
+  }
+}
+
+/* 交互反馈 */
+.medication-item:active,
+.health-record-item:active {
+  transform: scale(0.98);
+}
+
+/* 加载状态动画 */
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,144 @@
+<!-- pages/admin/emergencies/emergencies.wxml -->
+<view class="help-container">
+  <!-- 搜索和筛选栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" class="search-icon"/>
+      <input 
+        placeholder="搜索求助ID、用户ID或内容" 
+        value="{{searchValue}}"
+        bindinput="handleSearch"
+        class="input"
+      />
+      <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{statusFilter === 'all' ? 'active' : ''}}"
+      data-status="all"
+      bindtap="handleStatusFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-tab {{statusFilter === 'pending' ? 'active' : ''}}"
+      data-status="pending"
+      bindtap="handleStatusFilter"
+    >
+      待处理
+    </view>
+    <view 
+      class="filter-tab {{statusFilter === 'processing' ? 'active' : ''}}"
+      data-status="processing"
+      bindtap="handleStatusFilter"
+    >
+      处理中
+    </view>
+    <view 
+      class="filter-tab {{statusFilter === 'completed' ? 'active' : ''}}"
+      data-status="completed"
+      bindtap="handleStatusFilter"
+    >
+      已完成
+    </view>
+  </view>
+
+  <!-- 求助列表 -->
+  <view class="help-list">
+    <block wx:if="{{filteredHelps.length > 0}}">
+      <view 
+        wx:for="{{filteredHelps}}" 
+        wx:key="helpId"
+        class="help-item"
+      >
+        <view class="help-header">
+          <view class="help-user">
+            <view class="user-avatar">
+              <text class="avatar-text">{{item.userInfo.nickName.charAt(0) || '用'}}</text>
+            </view>
+            <view class="user-info">
+              <text class="user-name">{{item.userInfo.nickName || '未设置昵称'}}</text>
+              <text class="user-id" bindtap="copyText" data-text="{{item.userId}}" style="cursor: pointer;">UID: {{item.userId}} <text style="color: #4CAF50;">📋</text></text>
+            </view>
+          </view>
+          <view class="help-status">
+            <view class="status-badge {{getStatusClass(item.status)}}">
+              {{getStatusText(item.status)}}
+            </view>
+          </view>
+        </view>
+        <view class="help-content">
+          <text class="content-text">{{item.content || '紧急求助'}}</text>
+          <!-- 显示用户基本信息 -->
+          <view class="help-info">
+            <text class="info-label">真实姓名：</text>
+            <text class="info-value" bindtap="copyText" data-text="{{item.userInfo.realName}}" style="cursor: pointer;">{{item.userInfo.realName || '未设置'}} <text style="color: #4CAF50;">📋</text></text>
+          </view>
+          <view class="help-info">
+            <text class="info-label">手机号：</text>
+            <text class="info-value" bindtap="copyText" data-text="{{item.userInfo.phone}}" style="cursor: pointer;">{{item.userInfo.phone || '未设置'}} <text style="color: #4CAF50;">📋</text></text>
+          </view>
+          <!-- 显示位置信息 -->
+          <view wx:if="{{item.location}}" class="help-info">
+            <text class="info-label">位置：</text>
+            <text class="info-value" bindtap="copyText" data-text="{{item.location.latitude + ', ' + item.location.longitude}}" style="cursor: pointer;">{{item.location.latitude}}, {{item.location.longitude}} <text style="color: #4CAF50;">📋</text></text>
+          </view>
+          <!-- 显示紧急联系人信息 -->
+          <view wx:if="{{item.emergencyContact}}" class="help-info">
+            <text class="info-label">紧急联系人：</text>
+            <text class="info-value" bindtap="copyText" data-text="{{item.emergencyContact.name}}" style="cursor: pointer;">{{item.emergencyContact.name || '未设置'}} <text style="color: #4CAF50;">📋</text></text>
+          </view>
+          <view wx:if="{{item.emergencyContact && item.emergencyContact.phone}}" class="help-info">
+            <text class="info-label">紧急联系人电话：</text>
+            <text class="info-value" bindtap="copyText" data-text="{{item.emergencyContact.phone}}" style="cursor: pointer;">{{item.emergencyContact.phone}} <text style="color: #4CAF50;">📋</text></text>
+          </view>
+        </view>
+        <view class="help-footer">
+          <view class="help-time">
+            <icon type="time" size="12" color="#999"/>
+            <text class="time-text">{{formatTime(item.createdAt)}}</text>
+          </view>
+          <view class="help-actions">
+            <button 
+              wx:if="{{item.status === 'pending'}}"
+              class="action-btn primary"
+              bindtap="handleUpdateStatus"
+              data-help_id="{{item.helpId}}"
+              data-status="processing"
+            >
+              开始处理
+            </button>
+            <button 
+              wx:if="{{item.status === 'processing'}}"
+              class="action-btn success"
+              bindtap="handleUpdateStatus"
+              data-help_id="{{item.helpId}}"
+              data-status="completed"
+            >
+              标记完成
+            </button>
+            <view wx:if="{{item.status === 'completed'}}" class="completed-text">
+              已完成
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无求助数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <van-loading type="spinner" color="#1677FF" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+</view>

@@ -1,0 +1,9 @@
+{
+  "description": "获取内容列表云函数",
+  "timeout": 10,
+  "memorySize": 256,
+  "environment": {},
+  "vpc": {
+    "enable": false
+  }
+}

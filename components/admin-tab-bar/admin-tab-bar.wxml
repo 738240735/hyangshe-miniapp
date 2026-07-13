@@ -1,0 +1,30 @@
+<view class="admin-tab-bar">
+  <view class="tab-item {{activeTab === 'dashboard' ? 'active' : ''}}" bindtap="switchTab" data-tab="dashboard">
+    <text class="tab-icon">📊</text>
+    <text class="tab-text">概览</text>
+  </view>
+  <view class="tab-item {{activeTab === 'orders' ? 'active' : ''}}" bindtap="switchTab" data-tab="orders">
+    <text class="tab-icon">📋</text>
+    <text class="tab-text">订单</text>
+  </view>
+  <view class="tab-item {{activeTab === 'emergencies' ? 'active' : ''}}" bindtap="switchTab" data-tab="emergencies">
+    <text class="tab-icon">🚨</text>
+    <text class="tab-text">紧急</text>
+  </view>
+  <view class="tab-item {{activeTab === 'health' ? 'active' : ''}}" bindtap="switchTab" data-tab="health">
+    <text class="tab-icon">❤️</text>
+    <text class="tab-text">健康</text>
+  </view>
+  <view class="tab-item {{activeTab === 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users">
+    <text class="tab-icon">👥</text>
+    <text class="tab-text">用户</text>
+  </view>
+  <view class="tab-item {{activeTab === 'sub-admins' ? 'active' : ''}}" bindtap="switchTab" data-tab="sub-admins">
+    <text class="tab-icon">👤</text>
+    <text class="tab-text">子管</text>
+  </view>
+  <view class="tab-item {{activeTab === 'content' ? 'active' : ''}}" bindtap="switchTab" data-tab="content">
+    <text class="tab-icon">📝</text>
+    <text class="tab-text">内容</text>
+  </view>
+</view>

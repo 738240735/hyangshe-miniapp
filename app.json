@@ -1,0 +1,130 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/services/lifeService/lifeService",
+    "pages/services/healthManagement/healthManagement",
+    "pages/services/community/community",
+    
+    "pages/services/noticeDetail/noticeDetail",
+    
+    "pages/notifications/notifications"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "慧养社",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5",
+    "animationDuration": 300,
+    "animationType": "slide"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/services/lifeService/lifeService",
+        "text": "生活服务"
+      },
+      {
+        "pagePath": "pages/services/healthManagement/healthManagement",
+        "text": "健康管理"
+      },
+      {
+        "pagePath": "pages/services/community/community",
+        "text": "社区互动"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "subPackages": [
+    {
+      "root": "packages/common",
+      "pages": [],
+      "independent": false
+    },
+    {
+      "root": "pages/admin",
+      "pages": [
+        "login/login",
+        "dashboard/dashboard",
+        "orders/orders",
+        "order-detail/order-detail",
+        "emergencies/emergencies",
+        
+        "users/users",
+        "user-detail/user-detail",
+        "content/content",
+        "content-edit/content-edit",
+        "content-detail/content-detail",
+        "admins/admins",
+        "admin-edit/admin-edit",
+        "admin-change-password/admin-change-password",
+        "sub-admins/sub-admins",
+        "health-management/health-management",
+        "admin-profile/admin-profile",
+        "analytics/analytics",
+        "admin-logs/admin-logs"
+      ]
+    },
+
+    {
+      "root": "pages/sub-admin",
+      "pages": [
+        "index/index",
+        "orders/orders",
+        "profile/profile",
+        "change-password/change-password"
+      ]
+    },
+    {
+      "root": "pages/family",
+      "pages": [
+        "familyLogin/familyLogin",
+        "familyIndex/familyIndex",
+        "familyHealth/familyHealth",
+        "familyService/familyService",
+        "familyProfile/familyProfile"
+      ]
+    },
+    {
+      "root": "pages/agreement",
+      "pages": [
+        "agreement"
+      ]
+    },
+    {
+      "root": "pages/auth",
+      "pages": [
+        "auth"
+      ]
+    }
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于紧急求助时获取您的位置信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": false,
+  "sitemapLocation": "sitemap.json"
+}

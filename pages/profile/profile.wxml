@@ -1,0 +1,105 @@
+<!-- pages/profile/profile.wxml -->
+<custom-navbar title="我的" show-back="false" backgroundColor="#4CAF50"></custom-navbar>
+
+<view class="container font-size-{{fontSize}}">
+  <!-- 用户信息 -->
+  <view class="user-info-section">
+    <view class="user-header" bindtap="navigateToSettings">
+      <view class="user-avatar">
+        <image src="/images/panda.jpg" mode="widthFix" lazy-load="true"></image>
+      </view>
+      <view class="user-details">
+        <view class="user-name">{{userInfo && (userInfo._id || userInfo.uid || userInfo.phone) ? (userInfo.realName || userInfo.nickname || userInfo.phone || '用户') : '请登录'}}</view>
+        <view class="user-id">{{userInfo && (userInfo._id || userInfo.uid || userInfo.phone) ? (userInfo.uid ? 'UID: ' + userInfo.uid : '未设置UID') : '点击登录'}}</view>
+      </view>
+      <view class="user-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="main-content">
+    <!-- 家属绑定 -->
+    <view class="settings-section">
+      <view class="section-title">家属绑定</view>
+      <view class="settings-list">
+        <view class="setting-item" bindtap="generateBindingCode" style="cursor: pointer;">
+          <view class="setting-label">生成绑定邀请码</view>
+          <view class="setting-value">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        <view wx:if="{{bindingCode}}" class="binding-code-container">
+          <view class="binding-code-label">邀请码：</view>
+          <view class="binding-code" bindtap="copyBindingCode" style="cursor: pointer;">{{bindingCode}}</view>
+          <view class="binding-code-hint">点击邀请码即可复制到剪贴板</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 系统设置 -->
+    <view class="settings-section">
+      <view class="section-title" bindtap="handleEmergencyEntry">系统设置</view>
+      <view class="settings-list">
+        <view class="setting-item">
+          <view class="setting-label">字体大小</view>
+          <view class="font-size-controls">
+            <view class="font-size-options">
+              <view class="font-size-option {{fontSize === 'small' ? 'active' : ''}}" bindtap="setFontSize" data-size="small">小</view>
+              <view class="font-size-option {{fontSize === 'medium' ? 'active' : ''}}" bindtap="setFontSize" data-size="medium">中</view>
+              <view class="font-size-option {{fontSize === 'large' ? 'active' : ''}}" bindtap="setFontSize" data-size="large">大</view>
+            </view>
+            <view class="font-size-slider">
+              <slider 
+                min="1" 
+                max="3" 
+                value="{{fontSize === 'small' ? 1 : fontSize === 'medium' ? 2 : 3}}" 
+                bindchange="onFontSizeChange" 
+                show-value="false"
+                block-size="20"
+              />
+            </view>
+          </view>
+        </view>
+        
+        <!-- 管理员入口 -->
+        <view wx:if="{{showAdminEntry}}" class="setting-item" bindtap="gotoAdminLogin" style="cursor: pointer;">
+          <view class="setting-label">
+            {{adminType === 'main' ? '管理员入口' : '子管理员入口'}}
+            <text wx:if="{{adminToken}}" class="admin-status">（已登录）</text>
+          </view>
+          <view class="setting-value">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+
+        
+        <view class="setting-item" bindtap="showAboutUs" style="cursor: pointer;">
+          <view class="setting-label">关于我们</view>
+          <view class="setting-value">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="setting-item" bindtap="showPrivacyPolicy" style="cursor: pointer;">
+          <view class="setting-label">隐私政策</view>
+          <view class="setting-value">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="setting-item" bindtap="deleteAccount" style="cursor: pointer;">
+          <view class="setting-label" style="color: #ff4d4f;">注销账号</view>
+          <view class="setting-value">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-btn" bindtap="logout">
+      <text>退出登录</text>
+    </view>
+  </view>
+</view>

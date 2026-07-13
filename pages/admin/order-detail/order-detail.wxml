@@ -1,0 +1,104 @@
+<view class="order-detail-container">
+
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 服务信息 -->
+  <view wx:else class="order-info-container">
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <text class="section-title">基本信息</text>
+      <view class="info-item">
+        <text class="info-label">服务ID：</text>
+        <text class="info-value order-id">{{orderInfo.orderId}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">用户姓名：</text>
+        <text class="info-value">{{orderInfo.userName || '用户'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">创建时间：</text>
+        <text class="info-value">{{orderInfo.formattedCreatedAt || '未知'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">服务状态：</text>
+        <text class="info-value {{orderInfo.status === 'pending' ? 'status-pending' : orderInfo.status === 'processing' ? 'status-processing' : orderInfo.status === 'completed' ? 'status-completed' : 'status-cancelled'}}">
+          {{orderInfo.formattedStatus || '未知'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 服务信息 -->
+    <view class="info-section">
+      <text class="section-title">服务信息</text>
+      <view class="info-item">
+        <text class="info-label">服务类型：</text>
+        <text class="info-value">{{orderInfo.serviceType || '未知'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">服务时间：</text>
+        <text class="info-value">{{orderInfo.serviceDate || ''}} {{orderInfo.serviceTime || ''}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">服务地址：</text>
+        <text class="info-value">{{orderInfo.serviceAddress || '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">服务描述：</text>
+        <text class="info-value">{{orderInfo.serviceDescription || '无'}}</text>
+      </view>
+    </view>
+
+    <!-- 价格信息 -->
+    <view class="info-section">
+      <text class="section-title">价格信息</text>
+      <view class="info-item">
+        <text class="info-label">服务价格：</text>
+        <text class="info-value amount">¥{{orderInfo.amount || 0}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">支付状态：</text>
+        <text class="info-value {{orderInfo.paymentStatus === 'paid' ? 'status-success' : 'status-warning'}}">
+          {{orderInfo.paymentStatus === 'paid' ? '已支付' : '未支付'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 联系信息 -->
+    <view class="info-section">
+      <text class="section-title">联系信息</text>
+      <view class="info-item">
+        <text class="info-label">联系电话：</text>
+        <text class="info-value">{{orderInfo.contactPhone || '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">联系人：</text>
+        <text class="info-value">{{orderInfo.contactName || '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- 家属绑定信息（仅当订单由家属创建时显示） -->
+    <view wx:if="{{orderInfo.creatorInfo || orderInfo.elderInfo}}" class="info-section">
+      <text class="section-title">家属绑定信息</text>
+      <view wx:if="{{orderInfo.creatorInfo}}" class="info-item">
+        <text class="info-label">创建者：</text>
+        <text class="info-value">{{orderInfo.creatorInfo.userName || '未知'}}</text>
+      </view>
+      <view wx:if="{{orderInfo.creatorInfo}}" class="info-item">
+        <text class="info-label">创建者角色：</text>
+        <text class="info-value">{{orderInfo.creatorInfo.role || '未知'}}</text>
+      </view>
+      <view wx:if="{{orderInfo.elderInfo}}" class="info-item">
+        <text class="info-label">绑定老人：</text>
+        <text class="info-value">{{orderInfo.elderInfo.userName || '未知'}}</text>
+      </view>
+      <view wx:if="{{!orderInfo.creatorInfo && !orderInfo.elderInfo}}" class="info-item">
+        <text class="info-label">状态：</text>
+        <text class="info-value">无家属绑定信息</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+# 微信小程序项目忽略配置
+
+# 依赖目录
+node_modules/
+miniprogram_npm/
+npm/
+
+# 私有配置文件（包含敏感信息）
+project.private.config.json
+project.miniapp.json
+
+# 构建产物
+dist/
+build/
+*.min.js
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 云开发本地数据
+cloudfunctions/*/node_modules/
+cloudfunctions/*/.runtimeconfig.json
+
+# 临时文件
+*.tmp
+*.bak
+*.backup
+
+# 敏感配置文件
+.env
+.env.*
+.local

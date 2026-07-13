@@ -1,0 +1,56 @@
+<!-- pages/notifications/notifications.wxml -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="title">{{i18n.title}}</text>
+    <view class="right-button" bindtap="markAllAsRead">
+      <text class="right-text">{{i18n.markAllRead}}</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">{{i18n.noMessages}}</text>
+    </view>
+    
+    <view wx:else>
+      <view wx:for="{{messages}}" wx:key="id" class="message-item {{item.read ? 'read' : 'unread'}}" bindtap="viewMessageDetail" data-id="{{item.id}}">
+        <view class="message-icon">
+          <text wx:if="{{item.type === 'system'}}">📢</text>
+          <text wx:elif="{{item.type === 'warning'}}">⚠️</text>
+          <text wx:elif="{{item.type === 'success'}}">✅</text>
+          <text wx:elif="{{item.type === 'error'}}">❌</text>
+          <text wx:else>💬</text>
+        </view>
+        <view class="message-content">
+          <text class="message-title">{{item.title}}</text>
+          <text class="message-body">{{item.content}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <view wx:if="{{!item.read}}" class="unread-badge"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息详情弹窗 -->
+  <view wx:if="{{showDetail}}" class="detail-overlay" catchtap="closeDetail">
+    <view class="detail-content" catchtap="stopPropagation">
+      <view class="detail-header">
+        <text class="detail-title">{{currentMessage.title}}</text>
+        <text class="detail-time">{{currentMessage.time}}</text>
+      </view>
+      <view class="detail-body">
+        <text class="detail-content-text">{{currentMessage.content}}</text>
+      </view>
+      <view class="detail-footer">
+        <button class="detail-button" bindtap="markAsRead">{{i18n.markRead}}</button>
+        <button class="detail-button delete-button" bindtap="deleteMessage">{{i18n.deleteMessage}}</button>
+      </view>
+    </view>
+  </view>
+</view>

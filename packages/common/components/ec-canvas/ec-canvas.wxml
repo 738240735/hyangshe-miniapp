@@ -1,0 +1,8 @@
+<canvas 
+  class="ec-canvas" 
+  canvas-id="{{canvasId}}" 
+  type="2d"
+  bindtouchstart="{{ec.touchStart}}"
+  bindtouchmove="{{ec.touchMove}}"
+  bindtouchend="{{ec.touchEnd}}"
+></canvas>

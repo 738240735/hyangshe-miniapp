@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "ec-canvas": "../../../packages/common/components/ec-canvas/ec-canvas"
+  },
+  "navigationBarTitleText": "数据统计",
+  "navigationBarBackgroundColor": "#4CAF50",
+  "navigationBarTextStyle": "white"
+}

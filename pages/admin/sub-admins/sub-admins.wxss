@@ -1,0 +1,289 @@
+/* pages/admin/sub-admins/sub-admins.wxss */
+.sub-admins-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 100rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.add-btn-text {
+  margin-left: 6px;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  margin-top: 20rpx;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background-color: #fff;
+  border-radius: 8rpx;
+  padding: 0 24rpx;
+  height: 72rpx;
+  border: 2rpx solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4rpx rgba(76, 175, 80, 0.1);
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  color: #333;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0;
+}
+
+.clear-btn {
+  font-size: 36rpx;
+  color: #999;
+  padding: 0 16rpx;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  color: #4CAF50;
+  transform: scale(1.1);
+}
+
+.search-btn {
+  height: 72rpx;
+  padding: 0 32rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.search-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.4);
+}
+
+.search-btn:active {
+  transform: scale(0.98);
+}
+
+/* 子管理员列表 */
+.sub-admins-list {
+  padding: 10px 16px;
+}
+
+.sub-admin-item {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sub-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.sub-admin-info {
+  display: flex;
+  align-items: center;
+}
+
+.sub-admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.avatar-text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sub-admin-details {
+  flex: 1;
+}
+
+.sub-admin-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.sub-admin-meta {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #999;
+}
+
+.sub-admin-role {
+  margin-right: 12px;
+  padding: 2px 8px;
+  background-color: #e8f5e8;
+  border-radius: 10px;
+  color: #4CAF50;
+}
+
+.sub-admin-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-badge.active {
+  background-color: #e8f5e8;
+  color: #4CAF50;
+}
+
+.status-badge.inactive {
+  background-color: #f5e8e8;
+  color: #f44336;
+}
+
+.sub-admin-footer {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+.sub-admin-openid {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.openid-label {
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+.openid-value {
+  word-break: break-all;
+}
+
+.sub-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 12px;
+  background-color: #fff;
+}
+
+.action-btn.edit {
+  color: #2196F3;
+  border-color: #2196F3;
+}
+
+.action-btn.delete {
+  color: #f44336;
+  border-color: #f44336;
+}
+
+.action-btn.status {
+  color: #ff9800;
+  border-color: #ff9800;
+}
+
+.action-btn.log {
+  color: #9C27B0;
+  border-color: #9C27B0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  color: #999;
+}
+
+.empty-text {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  color: #999;
+}
+

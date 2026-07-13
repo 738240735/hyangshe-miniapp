@@ -1,0 +1,709 @@
+/* pages/familyIndex/familyIndex.wxss */
+/* 全局样式重置 */
+.container {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e8 100%);
+  padding-bottom: 120rpx; /* 为底部导航栏预留空间 */
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 内容区域 */
+.content {
+  padding: 30rpx;
+  margin-top: 0;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 40rpx;
+}
+
+.loading-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-top: 20rpx;
+  font-weight: 500;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  display: inline-block;
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid rgba(76, 175, 80, 0.3);
+  border-radius: 50%;
+  border-top-color: #4CAF50;
+  animation: spin 1s ease-in-out infinite;
+  box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.2);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 顶部栏 */
+.header {
+  margin-bottom: 40rpx;
+  padding: 20rpx 0;
+  animation: fadeIn 0.5s ease;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.greeting {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.sub-greeting {
+  font-size: 24rpx;
+  color: #666;
+  opacity: 0.9;
+  display: block;
+}
+
+/* 通用区域标题 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 28rpx;
+  background-color: #4CAF50;
+  border-radius: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.more-text {
+  font-size: 24rpx;
+  color: #4CAF50;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.more-text:hover {
+  color: #45a049;
+  transform: translateX(4rpx);
+  text-shadow: 0 2rpx 4rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 健康数据概览 */
+.health-overview {
+  background: linear-gradient(135deg, white 0%, #f9fff9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.12);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(10rpx);
+}
+
+.health-overview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6rpx;
+  background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+  box-shadow: 0 2rpx 10rpx rgba(76, 175, 80, 0.4);
+}
+
+.health-overview:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.18);
+}
+
+.health-cards {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+  gap: 20rpx;
+}
+
+.health-card {
+  flex: 1;
+  background: linear-gradient(145deg, white 0%, #f8f8f8 100%);
+  border-radius: 16rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  border: 1rpx solid #e8e8e8;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.health-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4rpx;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.health-card:hover {
+  background: linear-gradient(145deg, #f9fff9 0%, white 100%);
+  border-color: #4CAF50;
+  transform: translateY(-8rpx);
+  box-shadow: 0 8rpx 25rpx rgba(76, 175, 80, 0.25);
+}
+
+.health-card:hover::after {
+  background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+}
+
+.health-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: block;
+  font-weight: 500;
+}
+
+.health-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  transition: color 0.3s ease;
+  display: block;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.health-card:hover .health-value {
+  color: #4CAF50;
+  text-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 紧急求助区域 */
+.emergency-section {
+  background: linear-gradient(135deg, white 0%, #fff9f9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.12);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  backdrop-filter: blur(10rpx);
+}
+
+.emergency-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6rpx;
+  background: linear-gradient(90deg, #ff4444 0%, #e60000 100%);
+  box-shadow: 0 2rpx 10rpx rgba(255, 68, 68, 0.4);
+}
+
+.emergency-section:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.18);
+}
+
+.emergency-list {
+  margin-top: 20rpx;
+}
+
+.emergency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.3s ease;
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.emergency-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2rpx;
+  background-color: #ff4444;
+  transition: width 0.3s ease;
+}
+
+.emergency-item:hover {
+  background-color: rgba(255, 68, 68, 0.05);
+  padding-left: 35rpx;
+  box-shadow: 0 4rpx 15rpx rgba(255, 68, 68, 0.1);
+}
+
+.emergency-item:hover::after {
+  width: 100%;
+}
+
+.emergency-info {
+  flex: 1;
+}
+
+.emergency-type {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.emergency-time {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.emergency-status {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.emergency-status.active {
+  background-color: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+}
+
+.emergency-status.resolved {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4CAF50;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 60rpx 0;
+  text-align: center;
+  background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+  border-radius: 16rpx;
+  margin-top: 20rpx;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.empty-state:hover {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  box-shadow: inset 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+  display: block;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  line-height: 40rpx;
+  display: block;
+  font-weight: 500;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(135deg, white 0%, #f9fff9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.12);
+  margin-bottom: 30rpx;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10rpx);
+}
+
+.quick-actions::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6rpx;
+  background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+  box-shadow: 0 2rpx 10rpx rgba(76, 175, 80, 0.4);
+}
+
+.quick-actions:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 40rpx rgba(76, 175, 80, 0.2);
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 180rpx;
+  padding: 30rpx 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1rpx solid transparent;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(76, 175, 80, 0.2) 50%, transparent 100%);
+  transition: left 0.6s ease;
+}
+
+.action-card:hover::before {
+  left: 100%;
+}
+
+.action-card:hover {
+  background: linear-gradient(145deg, #f0f7f0 0%, white 100%);
+  transform: translateY(-12rpx) scale(1.08);
+  border-color: #4CAF50;
+  box-shadow: 0 8rpx 30rpx rgba(76, 175, 80, 0.3);
+}
+
+.action-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.action-card:hover .action-icon {
+  transform: scale(1.2) rotate(10deg);
+  text-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.4);
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: block;
+  text-align: center;
+}
+
+.action-card:hover .action-text {
+  color: #4CAF50;
+  font-size: 30rpx;
+  text-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 底部导航栏 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: linear-gradient(135deg, white 0%, #f8f8f8 100%);
+  border-top: 1rpx solid #e9ecef;
+  box-shadow: 0 -8rpx 30rpx rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  height: 130rpx;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(20rpx);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  padding: 10rpx 0;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4rpx;
+  background-color: #4CAF50;
+  transition: width 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.4);
+}
+
+.nav-item.active::after {
+  width: 80rpx;
+}
+
+.nav-item.active {
+  color: #4CAF50;
+  background: rgba(76, 175, 80, 0.05);
+}
+
+.nav-item:hover {
+  background-color: rgba(76, 175, 80, 0.1);
+  transform: translateY(-2rpx);
+}
+
+.nav-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.nav-item.active .nav-icon {
+  transform: scale(1.15);
+  text-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.4);
+}
+
+.nav-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.nav-item.active .nav-text {
+  font-weight: bold;
+  font-size: 26rpx;
+  text-shadow: 0 2rpx 4rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .content {
+    padding: 20rpx;
+  }
+  
+  .header {
+    padding: 20rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .greeting {
+    font-size: 32rpx;
+  }
+  
+  .health-cards {
+    gap: 15rpx;
+  }
+  
+  .health-card {
+    padding: 30rpx 15rpx;
+  }
+  
+  .health-value {
+    font-size: 32rpx;
+  }
+  
+  .action-card {
+    width: 150rpx;
+    padding: 20rpx 15rpx;
+  }
+  
+  .action-icon {
+    font-size: 64rpx;
+  }
+  
+  .nav-icon {
+    font-size: 40rpx;
+  }
+  
+  .nav-text {
+    font-size: 22rpx;
+  }
+  
+  .bottom-nav {
+    height: 120rpx;
+  }
+}
+
+/* 卡片动画 */
+.card-animation {
+  animation: fadeIn 0.5s ease;
+}
+
+.card-animation:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.card-animation:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.card-animation:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* 触摸反馈效果 */
+.action-card, .nav-item, .health-card, .emergency-item {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8rpx;
+  height: 8rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4rpx;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4CAF50;
+  border-radius: 4rpx;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #45a049;
+}
+
+/* 紧急求助操作按钮 */
+.emergency-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.emergency-location {
+  font-size: 24rpx;
+  color: #1890ff;
+  display: block;
+  margin-top: 5rpx;
+}
+
+.action-btn {
+  padding: 8rpx 16rpx;
+  border-radius: 5rpx;
+  font-size: 24rpx;
+  margin-bottom: 8rpx;
+  min-width: 120rpx;
+  transition: all 0.3s ease;
+}
+
+.process-btn {
+  background-color: #1890ff;
+  color: white;
+}
+
+.process-btn:hover {
+  background-color: #40a9ff;
+}
+
+.location-btn {
+  background-color: #faad14;
+  color: white;
+}
+
+.location-btn:hover {
+  background-color: #ffc53d;
+}
+
+/* 返回首页按钮样式 */
+.home-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.home-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.home-icon {
+  font-size: 36rpx;
+  color: #fff;
+}

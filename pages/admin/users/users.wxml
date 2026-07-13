@@ -1,0 +1,140 @@
+<!-- pages/admin/users/users.wxml -->
+<view class="users-container">
+  <!-- 搜索和筛选栏 -->
+  <view class="search-bar">
+    <view class="search-container">
+      <view class="search-input">
+        <input 
+          placeholder="搜索用户uid或者姓名和手机号" 
+          value="{{searchValue}}"
+          bindinput="handleSearch"
+          class="input"
+        />
+        <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+      </view>
+      <button class="search-btn" bindtap="handleSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 角色标签 -->
+  <view class="role-tabs">
+    <view 
+      class="role-tab {{roleFilter === 'all' ? 'active' : ''}}"
+      data-role="all"
+      bindtap="handleRoleFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="role-tab {{roleFilter === 'elder' ? 'active' : ''}}"
+      data-role="elder"
+      bindtap="handleRoleFilter"
+    >
+      老人
+    </view>
+    <view 
+      class="role-tab {{roleFilter === 'family' ? 'active' : ''}}"
+      data-role="family"
+      bindtap="handleRoleFilter"
+    >
+      家属
+    </view>
+  </view>
+
+  <!-- 状态筛选标签 -->
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{statusFilter === 'all' ? 'active' : ''}}"
+      data-status="all"
+      bindtap="handleStatusFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-tab {{statusFilter === 'active' ? 'active' : ''}}"
+      data-status="active"
+      bindtap="handleStatusFilter"
+    >
+      活跃
+    </view>
+    <view 
+      class="filter-tab {{statusFilter === 'inactive' ? 'active' : ''}}"
+      data-status="inactive"
+      bindtap="handleStatusFilter"
+    >
+      非活跃
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="users-list">
+    <block wx:if="{{filteredUsers.length > 0}}">
+      <view 
+        wx:for="{{filteredUsers}}" 
+        wx:key="_id"
+        class="user-item"
+        bindtap="handleViewDetails"
+        data-user-id="{{item._id}}"
+      >
+        <view class="user-avatar">
+          <text class="avatar-text">{{item.avatarText}}</text>
+        </view>
+        <view class="user-info">
+          <view class="user-name">{{item.realName || item.nickname || '未设置昵称'}}</view>
+          <view class="user-meta">
+            <text class="user-phone">{{item.phone || '未设置手机号'}}</text>
+            <text class="user-role">{{item.role === 'elder' ? '老人' : item.role === 'family' ? '家属' : '管理员'}}</text>
+            <text class="user-uid">UID: {{item.uid || '未设置'}}</text>
+          </view>
+          <view class="user-stats">
+            <text class="stat-item">
+              <icon type="success" size="12" color="#4CAF50"/>
+              {{item.orderCount || 0}} 订单
+            </text>
+            <text class="stat-item">
+              <icon type="warn" size="12" color="#FF9800"/>
+              {{item.helpCount || 0}} 求助
+            </text>
+            <text class="stat-item">
+              <icon type="time" size="12" color="#2196F3"/>
+              {{formatTime(item.createdAt || item.createTime)}}
+            </text>
+          </view>
+          <view class="user-extra">
+            <text class="extra-item" wx:if="item.address">{{item.address}}</text>
+            <text class="extra-item" wx:if="item.emergencyContact && item.emergencyContact.name">
+              紧急联系人：{{item.emergencyContact.name}} {{item.emergencyContact.phone}}
+            </text>
+          </view>
+        </view>
+        <view class="user-status">
+          <view class="status-badge {{item.status === 'active' ? 'active' : 'inactive'}}">
+            {{item.status === 'active' ? '活跃' : '非活跃'}}
+          </view>
+        </view>
+        <view class="user-actions">
+          <button class="action-button secondary" bindtap="handleViewDetails" data-userId="{{item._id}}">
+            查看详情
+          </button>
+          <button class="action-button danger" catchtap="confirmDeleteUser" data-user-id="{{item._id}}">
+            删除
+          </button>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无用户数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <van-loading type="spinner" color="#1677FF" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+
+</view>

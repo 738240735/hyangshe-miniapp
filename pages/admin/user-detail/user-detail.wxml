@@ -1,0 +1,165 @@
+<view class="user-detail-container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <button class="back-button" bindtap="onBackTap">
+      <text class="back-icon">←</text>
+    </button>
+    <text class="page-title">用户详情</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 用户信息 -->
+  <view wx:else class="user-info-container">
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <text class="section-title">基本信息</text>
+      <view class="info-item">
+        <text class="info-label">用户昵称：</text>
+        <text class="info-value">{{userInfo.nickname || userInfo.nickName || '未设置昵称'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">真实姓名：</text>
+        <text class="info-value">{{userInfo.realName || '未设置真实姓名'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">UID：</text>
+        <text class="info-value">{{userInfo.uid || '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">手机号：</text>
+        <text class="info-value">{{userInfo.phone || '未设置手机号'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">用户角色：</text>
+        <text class="info-value">{{userInfo.role === 'elder' ? '老人' : userInfo.role === 'family' ? '家属' : '管理员'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">用户状态：</text>
+        <text class="info-value {{userInfo.status === 'active' ? 'status-active' : 'status-inactive'}}">
+          {{userInfo.status === 'active' ? '活跃' : '非活跃'}}
+        </text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">OpenID：</text>
+        <text class="info-value">{{userInfo.openid || '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- 个人信息 -->
+    <view class="info-section">
+      <text class="section-title">个人信息</text>
+      <view class="info-item">
+        <text class="info-label">性别：</text>
+        <text class="info-value">{{userInfo.gender === 'male' ? '男' : userInfo.gender === 'female' ? '女' : '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">年龄：</text>
+        <text class="info-value">{{userInfo.age || '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">家庭地址：</text>
+        <text class="info-value">{{userInfo.address || '未设置地址'}}</text>
+      </view>
+    </view>
+
+    <!-- 病历信息 -->
+    <view class="info-section">
+      <text class="section-title">病历信息</text>
+      <view class="medical-record-content">
+        <text wx:if="{{userInfo.medicalRecord}}" class="medical-record-text">{{userInfo.medicalRecord}}</text>
+        <text wx:else class="empty-text">暂无病历信息</text>
+      </view>
+    </view>
+
+    <!-- 紧急联系人信息 -->
+    <view class="info-section" wx:if="userInfo.emergencyContact">
+      <text class="section-title">紧急联系人</text>
+      <view class="info-item">
+        <text class="info-label">联系人姓名：</text>
+        <text class="info-value">{{userInfo.emergencyContact.name || '未设置'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">联系人电话：</text>
+        <text class="info-value">{{userInfo.emergencyContact.phone || '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- 家属绑定信息 -->
+    <view class="info-section" wx:if="userInfo.role === 'elder' && userInfo.familyMembers">
+      <text class="section-title">家属绑定</text>
+      <view class="info-item">
+        <text class="info-label">绑定家属数：</text>
+        <text class="info-value">{{userInfo.familyMembers.length || 0}}</text>
+      </view>
+      <view class="info-item" wx:if="userInfo.bindingCode">
+        <text class="info-label">绑定邀请码：</text>
+        <text class="info-value">{{userInfo.bindingCode}}</text>
+      </view>
+    </view>
+
+    <!-- 老人绑定信息 -->
+    <view class="info-section" wx:if="userInfo.role === 'family'">
+      <text class="section-title">老人绑定信息</text>
+      <view class="info-item">
+        <text class="info-label">绑定状态：</text>
+        <text class="info-value">{{userInfo.linkedElder ? '已绑定' : '未绑定'}}</text>
+      </view>
+      <view class="info-item" wx:if="userInfo.elderInfo">
+        <text class="info-label">老人姓名：</text>
+        <text class="info-value">{{userInfo.elderInfo.realName || userInfo.elderInfo.nickname || '未设置'}}</text>
+      </view>
+      <view class="info-item" wx:if="userInfo.elderInfo && userInfo.elderInfo._id">
+        <text class="info-label">老人ID：</text>
+        <text class="info-value">{{userInfo.elderInfo._id}}</text>
+      </view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="info-section">
+      <text class="section-title">统计信息</text>
+      <view class="info-item">
+        <text class="info-label">订单数量：</text>
+        <text class="info-value">{{userInfo.orderCount || 0}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">求助数量：</text>
+        <text class="info-value">{{userInfo.helpCount || 0}}</text>
+      </view>
+      
+    </view>
+  </view>
+
+  <!-- 病历编辑弹窗 -->
+  <view wx:if="{{showMedicalRecordEdit}}" class="edit-form">
+    <view class="edit-form-container">
+      <view class="form-header">
+        <view class="form-title">编辑病历信息</view>
+      </view>
+      <view class="form-content">
+        <view class="form-item">
+          <view class="form-label">病历信息</view>
+          <textarea 
+            class="form-textarea" 
+            placeholder="请详细描述病情、诊断结果、治疗方案等信息" 
+            value="{{tempMedicalRecord}}" 
+            bindinput="inputMedicalRecord"
+            maxlength="500"
+            style="height: 200rpx;"
+          />
+        </view>
+      </view>
+      <view class="form-footer">
+        <view class="cancel-btn" bindtap="hideMedicalRecordEdit">
+          <text>取消</text>
+        </view>
+        <view class="save-btn" bindtap="saveMedicalRecord">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

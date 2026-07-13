@@ -1,0 +1,35 @@
+<!-- pages/familyLogin/familyLogin.wxml -->
+<custom-navbar title="家属登录" show-back="false" backgroundColor="#4CAF50">
+  <view slot="left" class="home-btn" bindtap="goToHome">
+    <text class="home-icon">🏠</text>
+  </view>
+</custom-navbar>
+
+<view class="container">
+  <view class="logo">
+    <text class="logo-text">家属登录</text>
+    <text class="logo-subtext">智慧社区养老服务</text>
+  </view>
+
+  <!-- 绑定老人表单 -->
+  <view wx:if="{{showBindingForm}}" class="binding-form">
+    <text class="form-title">绑定老人</text>
+    <text class="form-desc">请输入老人提供的绑定邀请码</text>
+    
+    <view class="form-item">
+      <input 
+        placeholder="请输入绑定邀请码" 
+        bindinput="inputBindingCode"
+        value="{{bindingCode}}"
+        class="input"
+      />
+    </view>
+    
+    <button bindtap="bindElder" class="bind-btn">
+      确认绑定
+    </button>
+    <button bindtap="cancelBinding" class="cancel-btn">
+      取消
+    </button>
+  </view>
+</view>

@@ -1,0 +1,108 @@
+<!-- pages/admin/sub-admins/sub-admins.wxml -->
+<view class="sub-admins-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">子管理员管理</text>
+    <button class="add-btn" bindtap="handleAddSubAdmin">
+      <icon type="add" size="18" color="#fff"/>
+      <text class="add-btn-text">添加子管理员</text>
+    </button>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-container">
+      <view class="search-input">
+        <input 
+          placeholder="搜索子管理员账号或姓名" 
+          value="{{searchValue}}"
+          bindinput="handleSearch"
+          class="input"
+        />
+        <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+      </view>
+      <button class="search-btn" bindtap="handleSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 子管理员列表 -->
+  <view class="sub-admins-list">
+    <block wx:if="{{filteredSubAdmins.length > 0}}">
+      <view 
+        wx:for="{{filteredSubAdmins}}" 
+        wx:key="{{item._id}}"
+        class="sub-admin-item"
+      >
+        <view class="sub-admin-header">
+          <view class="sub-admin-info">
+            <view class="sub-admin-avatar">
+              <text class="avatar-text">{{item.username.charAt(0).toUpperCase()}}</text>
+            </view>
+            <view class="sub-admin-details">
+              <view class="sub-admin-name">{{item.username}}</view>
+              <view class="sub-admin-meta">
+                <text class="sub-admin-role">{{item.role_type === 0 ? '超级管理员' : item.role_type === 1 ? '商家总管' : item.role_type === 2 ? '运营客服' : item.role_type === 3 ? '护理主管' : item.role_type === 4 ? '工作人员' : '子管理员'}}</text>
+                <text class="sub-admin-created">{{formatTime(item.createdAt)}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="sub-admin-status">
+            <view class="status-badge {{item.status === 'active' ? 'active' : 'inactive'}}">
+              {{item.status === 'active' ? '活跃' : '禁用'}}
+            </view>
+          </view>
+        </view>
+        <view class="sub-admin-footer">
+          <view class="sub-admin-openid">
+            <text class="openid-label">OpenID:</text>
+            <text class="openid-value">{{item.openid || '未设置'}}</text>
+          </view>
+          <view class="sub-admin-actions">
+            <button 
+              class="action-btn edit"
+              bindtap="handleEditSubAdmin"
+              data-admin-id="{{item._id}}"
+            >
+              编辑
+            </button>
+            <button 
+              class="action-btn log"
+              bindtap="handleViewLogs"
+              data-admin-id="{{item._id}}"
+            >
+              操作日志
+            </button>
+            <button 
+              class="action-btn delete"
+              bindtap="handleDeleteSubAdmin"
+              data-admin-id="{{item._id}}"
+            >
+              删除
+            </button>
+            <button 
+              class="action-btn status"
+              bindtap="handleToggleStatus"
+              data-admin-id="{{item._id}}"
+              data-status="{{item.status === 'active' ? 'inactive' : 'active'}}"
+            >
+              {{item.status === 'active' ? '禁用' : '启用'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无子管理员数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+
+</view>

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "custom-navbar": "../../../components/custom-navbar/custom-navbar"
+  },
+  "navigationBarTitleText": "家属登录",
+  "navigationBarBackgroundColor": "#4CAF50",
+  "navigationBarTextStyle": "white",
+  "navigationStyle": "custom",
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "light"
+}

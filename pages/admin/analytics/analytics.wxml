@@ -1,0 +1,70 @@
+<!-- pages/admin/analytics/analytics.wxml -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="title">数据统计</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <text class="stat-value">{{totalUsers}}</text>
+      <text class="stat-label">总用户数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{totalOrders}}</text>
+      <text class="stat-label">总订单数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{totalActivities}}</text>
+      <text class="stat-label">总活动数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{totalHelpPosts}}</text>
+      <text class="stat-label">总求助数</text>
+    </view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="chart-section">
+    <text class="section-title">用户增长趋势</text>
+    <view class="chart-container">
+      <ec-canvas id="userGrowthChart" canvas-id="userGrowthChart" ec="{{userGrowthChart}}" />
+    </view>
+  </view>
+
+  <view class="chart-section">
+    <text class="section-title">订单类型分布</text>
+    <view class="chart-container">
+      <ec-canvas id="orderTypeChart" canvas-id="orderTypeChart" ec="{{orderTypeChart}}" />
+    </view>
+  </view>
+
+  <!-- 数据表格 -->
+  <view class="table-section">
+    <text class="section-title">最近订单</text>
+    <view class="table-container">
+      <view class="table-header">
+        <view class="table-cell">订单号</view>
+        <view class="table-cell">用户</view>
+        <view class="table-cell">类型</view>
+        <view class="table-cell">金额</view>
+        <view class="table-cell">状态</view>
+        <view class="table-cell">时间</view>
+      </view>
+      <view wx:for="{{recentOrders}}" wx:key="orderId" class="table-row">
+        <view class="table-cell">{{item.orderId}}</view>
+        <view class="table-cell">{{item.userName}}</view>
+        <view class="table-cell">{{item.type}}</view>
+        <view class="table-cell">¥{{item.amount}}</view>
+        <view class="table-cell">
+          <text class="status-badge {{item.status === 'completed' ? 'status-completed' : item.status === 'pending' ? 'status-pending' : 'status-cancelled'}}">{{item.status === 'completed' ? '已完成' : item.status === 'pending' ? '待处理' : '已取消'}}</text>
+        </view>
+        <view class="table-cell">{{item.createTime}}</view>
+      </view>
+    </view>
+  </view>
+</view>

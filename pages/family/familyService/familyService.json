@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "服务预约",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "../../../components/custom-navbar/custom-navbar",
+    "family-tab-bar": "../../../components/family-tab-bar/family-tab-bar"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

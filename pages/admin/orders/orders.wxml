@@ -1,0 +1,278 @@
+<view class="orders-container">
+  <!-- 页面内容 -->
+  <view class="page-content">
+    <!-- 标签页切换 -->
+    <view class="tab-bar">
+      <view 
+        class="tab-item {{activeTab === 'orders' ? 'active' : ''}}" 
+        data-tab="orders"
+        bindtap="handleTabChange"
+      >
+        服务管理
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'products' ? 'active' : ''}}" 
+        data-tab="products"
+        bindtap="handleTabChange"
+      >
+        商品管理
+      </view>
+    </view>
+    
+    <!-- 服务管理 -->
+    <view wx:if="{{activeTab === 'orders'}}">
+      <!-- 搜索栏 -->
+      <view class="search-bar">
+        <input 
+          class="search-input" 
+          placeholder="搜索服务" 
+          value="{{searchValue}}" 
+          bindinput="handleSearch"
+        />
+        <button class="search-button" bindtap="filterOrders">搜索</button>
+      </view>
+      
+      <!-- 状态筛选器 -->
+      <view class="status-filters">
+        <button 
+          class="filter-button {{statusFilter === 'all' ? 'active' : ''}}" 
+          bindtap="handleStatusFilter" 
+          data-status="all"
+        >
+          全部
+        </button>
+        <button 
+          class="filter-button {{statusFilter === 'pending' ? 'active' : ''}}" 
+          bindtap="handleStatusFilter" 
+          data-status="pending"
+        >
+          待处理
+        </button>
+        <button 
+          class="filter-button {{statusFilter === 'processing' ? 'active' : ''}}" 
+          bindtap="handleStatusFilter" 
+          data-status="processing"
+        >
+          处理中
+        </button>
+        <button 
+          class="filter-button {{statusFilter === 'completed' ? 'active' : ''}}" 
+          bindtap="handleStatusFilter" 
+          data-status="completed"
+        >
+          已完成
+        </button>
+        <button 
+          class="filter-button {{statusFilter === 'cancelled' ? 'active' : ''}}" 
+          bindtap="handleStatusFilter" 
+          data-status="cancelled"
+        >
+          已取消
+        </button>
+      </view>
+      
+      <!-- 服务列表 -->
+      <view class="orders-list">
+        <view wx:for="{{filteredOrders}}" wx:key="{{item.orderId || item._id}}" class="order-item">
+          <view class="order-header">
+            <text class="order-user">{{item.userName || '用户'}}</text>
+            <text class="order-time">{{item.createdAt || ''}}</text>
+          </view>
+          <view class="order-content">
+            <view class="order-info">
+              <text class="info-label">服务类型：</text>
+              <text class="info-value">{{item.serviceType || '未知'}}</text>
+            </view>
+            <view class="order-info">
+              <text class="info-label">服务时间：</text>
+              <text class="info-value">{{item.serviceDate || ''}} {{item.serviceTime || ''}}</text>
+            </view>
+            <view class="order-info">
+              <text class="info-label">服务状态：</text>
+              <text class="info-value status-{{item.status}}">{{item.formattedStatus || '未知'}}</text>
+            </view>
+            <view class="order-info">
+              <text class="info-label">支付状态：</text>
+              <text class="info-value payment-{{item.paymentStatus}}">{{item.paymentStatus === 'paid' ? '已支付' : '未支付'}}</text>
+            </view>
+            <view class="order-info">
+              <text class="info-label">支付金额：</text>
+              <text class="info-value amount">{{item.amount ? '¥' + item.amount : '¥0'}}</text>
+            </view>
+          </view>
+          <view class="order-actions">
+            <button 
+              wx:if="{{item.status === 'pending'}}" 
+              class="action-button primary" 
+              bindtap="handleUpdateStatus" 
+              data-orderid="{{item.orderId || item._id}}" 
+              data-status="processing"
+            >
+              接受服务
+            </button>
+            <button 
+              wx:if="{{item.status === 'processing'}}" 
+              class="action-button success" 
+              bindtap="handleUpdateStatus" 
+              data-orderid="{{item.orderId || item._id}}" 
+              data-status="completed"
+            >
+              完成服务
+            </button>
+            <button 
+              wx:if="{{item.status === 'pending' || item.status === 'processing'}}" 
+              class="action-button danger" 
+              bindtap="handleUpdateStatus" 
+              data-orderid="{{item.orderId || item._id}}" 
+              data-status="cancelled"
+            >
+              取消服务
+            </button>
+            <button class="action-button secondary" bindtap="handleViewDetails" data-orderid="{{item.orderId || item._id}}">
+              查看详情
+            </button>
+          </view>
+        </view>
+        
+        <!-- 空状态 -->
+        <view wx:if="{{filteredOrders.length === 0 && !loading}}" class="empty-state">
+          <text>暂无服务</text>
+        </view>
+        
+        <!-- 加载状态 -->
+        <view wx:if="{{loading}}" class="loading-state">
+          <text>加载中</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 商品管理 -->
+    <view wx:if="{{activeTab === 'products'}}">
+      <!-- 商品管理搜索栏 -->
+      <view class="product-search-bar">
+        <input 
+          class="search-input" 
+          placeholder="搜索商品" 
+          value="{{productSearchValue}}" 
+          bindinput="handleProductSearch"
+        />
+        <button class="search-button" bindtap="filterProducts">搜索</button>
+        <button class="add-button" bindtap="showAddProductForm">添加商品</button>
+      </view>
+      
+      <!-- 商品分类筛选 -->
+      <view class="product-category-filters">
+        <button 
+          class="filter-button {{productCategoryFilter === 'all' ? 'active' : ''}}" 
+          bindtap="handleCategoryFilter" 
+          data-category="all"
+        >
+          全部
+        </button>
+        <button 
+          class="filter-button {{productCategoryFilter === 'housekeeping' ? 'active' : ''}}" 
+          bindtap="handleCategoryFilter" 
+          data-category="housekeeping"
+        >
+          家政服务
+        </button>
+        <button 
+          class="filter-button {{productCategoryFilter === 'meal' ? 'active' : ''}}" 
+          bindtap="handleCategoryFilter" 
+          data-category="meal"
+        >
+          送餐服务
+        </button>
+        <button 
+          class="filter-button {{productCategoryFilter === 'repair' ? 'active' : ''}}" 
+          bindtap="handleCategoryFilter" 
+          data-category="repair"
+        >
+          维修服务
+        </button>
+        <button 
+          class="filter-button {{productCategoryFilter === 'nursing' ? 'active' : ''}}" 
+          bindtap="handleCategoryFilter" 
+          data-category="nursing"
+        >
+          护理服务
+        </button>
+      </view>
+      
+      <!-- 商品列表 -->
+      <view class="products-grid">
+        <view wx:for="{{filteredProducts}}" wx:key="{{item._id}}" class="product-card">
+          <view class="product-icon">
+            {{(item.category || 'housekeeping') === 'housekeeping' ? '🏠' : (item.category || 'housekeeping') === 'meal' ? '🍜' : (item.category || 'housekeeping') === 'repair' ? '🔧' : '👨‍⚕️'}}
+          </view>
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-category">{{item.categoryName}}</text>
+          <text class="product-price">¥{{item.price}}</text>
+          <text class="product-description">{{item.description}}</text>
+          <view class="product-actions">
+            <button class="action-button secondary" bindtap="editProduct" data-productid="{{item._id}}">
+              编辑
+            </button>
+            <button class="action-button danger" bindtap="deleteProduct" data-productid="{{item._id}}">
+              删除
+            </button>
+          </view>
+        </view>
+        
+        <!-- 商品空状态 -->
+        <view wx:if="{{filteredProducts.length === 0 && !productLoading}}" class="empty-state">
+          <text>暂无商品</text>
+        </view>
+        
+        <!-- 商品加载状态 -->
+        <view wx:if="{{productLoading}}" class="loading-state">
+          <text>加载中</text>
+        </view>
+      </view>
+
+      <!-- 商品模态表单 -->
+      <view wx:if="{{showProductModal}}" class="modal-overlay" catchtap="hideProductModal">
+        <view class="modal-content" catchtap="stopPropagation">
+          <view class="modal-header">
+            <text class="modal-title">{{isEditing ? '编辑商品' : '添加商品'}}</text>
+            <text class="modal-close" bindtap="hideProductModal">×</text>
+          </view>
+          <view class="modal-body">
+
+            <view class="form-item">
+              <text class="form-label">商品名称</text>
+              <input class="form-input" placeholder="请输入商品名称" value="{{currentProduct.name}}" bindinput="inputProductName" maxlength="50" />
+              <text class="form-hint" wx:if="{{currentProduct.name.length > 0}}">{{currentProduct.name.length}}/50</text>
+            </view>
+            <view class="form-item">
+              <text class="form-label">商品描述</text>
+              <textarea class="form-textarea" placeholder="请输入商品描述" value="{{currentProduct.description}}" bindinput="inputProductDescription" maxlength="200" />
+              <text class="form-hint" wx:if="{{currentProduct.description.length > 0}}">{{currentProduct.description.length}}/200</text>
+            </view>
+            <view class="form-item">
+              <text class="form-label">商品价格</text>
+              <input class="form-input" type="number" placeholder="请输入商品价格" value="{{currentProduct.price}}" bindinput="inputProductPrice" />
+            </view>
+            <view class="form-item">
+              <text class="form-label">商品分类</text>
+              <picker mode="selector" range="{{categories}}" range-key="name" value="{{currentProduct.categoryIndex}}" bindchange="bindCategoryChange">
+                <view class="form-picker">
+                  <text class="picker-text">{{categories[currentProduct.categoryIndex].name}}</text>
+                </view>
+              </picker>
+            </view>
+          </view>
+          <view class="modal-footer">
+            <button class="modal-button cancel" bindtap="hideProductModal">取消</button>
+            <button class="modal-button confirm" bindtap="saveProduct">{{isEditing ? '更新' : '保存'}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+
+  </view>
+  
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+</view>

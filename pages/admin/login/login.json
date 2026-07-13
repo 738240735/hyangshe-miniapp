@@ -1,0 +1,11 @@
+{
+  "navigationBarBackgroundColor": "#4CAF50",
+  "navigationBarTitleText": "管理员登录",
+  "navigationBarTextStyle": "white",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "../../../components/custom-navbar/custom-navbar"
+  },
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "light"
+}

@@ -1,0 +1,171 @@
+<!-- pages/settings/settings.wxml -->
+<view class="container font-size-{{fontSize}}">
+  <!-- 主内容区域 -->
+  <view class="main-content">
+    <!-- 个人信息 -->
+    <view class="info-section">
+      <view class="section-title">个人信息</view>
+      <view class="info-list">
+        <view class="info-item" bindtap="showEditForm" data-type="nickname" style="cursor: pointer;">
+          <view class="info-label">昵称</view>
+          <view class="info-value">
+            <text>{{userInfo.nickname ? userInfo.nickname : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="info-item" bindtap="showEditForm" data-type="userInfo" style="cursor: pointer;">
+          <view class="info-label">真实姓名</view>
+          <view class="info-value">
+            <text>{{userInfo.realName ? userInfo.realName : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="info-item" bindtap="showEditForm" data-type="emergencyContact" style="cursor: pointer;">
+          <view class="info-label">紧急联系人</view>
+          <view class="info-value">
+            <text>{{emergencyContact.name ? emergencyContact.name + ' ' + emergencyContact.phone : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="info-item" bindtap="showEditForm" data-type="address" style="cursor: pointer;">
+          <view class="info-label">家庭地址</view>
+          <view class="info-value">
+            <text>{{address ? address : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="info-item" bindtap="showEditForm" data-type="otherInfo" style="cursor: pointer;">
+          <view class="info-label">其他信息</view>
+          <view class="info-value">
+            <text>{{userInfo.gender ? (userInfo.gender === 'male' ? '男' : '女') : '未设置'}} / {{userInfo.age ? userInfo.age : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="info-item" bindtap="showEditForm" data-type="medicalRecord" style="cursor: pointer;">
+          <view class="info-label">病历信息</view>
+          <view class="info-value">
+            <text>{{userInfo.medicalRecord ? '已设置' : '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑表单 -->
+  <view wx:if="{{showEditForm}}" class="edit-form">
+    <view class="edit-form-container">
+      <view class="form-header">
+        <view class="form-title">
+          {{editType === 'medicalRecord' ? '编辑病历信息' : editType === 'nickname' ? '编辑昵称' : editType === 'userInfo' ? '编辑真实姓名' : editType === 'emergencyContact' ? '编辑紧急联系人' : editType === 'address' ? '编辑地址' : '编辑信息'}}
+        </view>
+      </view>
+      
+      <view class="form-content">
+        <!-- 编辑昵称 -->
+        <view wx:if="{{editType === 'nickname'}}">
+          <input 
+            class="form-input" 
+            placeholder="请输入昵称" 
+            value="{{tempNickname}}" 
+            bindinput="inputNickname"
+          />
+        </view>
+        
+        <!-- 编辑用户信息 -->
+        <view wx:if="{{editType === 'userInfo'}}">
+          <input 
+            class="form-input" 
+            placeholder="请输入真实姓名" 
+            value="{{tempUserInfo.realName}}" 
+            bindinput="inputRealName"
+          />
+        </view>
+        
+        <!-- 编辑紧急联系人 -->
+        <view wx:if="{{editType === 'emergencyContact'}}">
+          <input 
+            class="form-input" 
+            placeholder="请输入联系人姓名" 
+            value="{{tempEmergencyContact.name}}" 
+            bindinput="inputContactName"
+          />
+          <input 
+            class="form-input" 
+            placeholder="请输入联系人电话" 
+            value="{{tempEmergencyContact.phone}}" 
+            bindinput="inputContactPhone"
+            type="number"
+          />
+        </view>
+        
+        <!-- 编辑地址 -->
+        <view wx:if="{{editType === 'address'}}">
+          <textarea 
+            class="form-textarea" 
+            placeholder="请输入详细家庭地址" 
+            value="{{tempAddress}}" 
+            bindinput="inputAddress"
+            maxlength="200"
+          />
+        </view>
+        
+        <!-- 编辑其他信息 -->
+        <view wx:if="{{editType === 'otherInfo'}}">
+          <view class="form-item">
+            <view class="form-label">性别</view>
+            <view class="radio-group">
+              <label class="radio-item" bindtap="selectGender" data-gender="male">
+                <radio value="male" checked="{{tempOtherInfo.gender === 'male'}}"/>
+                <text>男</text>
+              </label>
+              <label class="radio-item" bindtap="selectGender" data-gender="female">
+                <radio value="female" checked="{{tempOtherInfo.gender === 'female'}}"/>
+                <text>女</text>
+              </label>
+            </view>
+          </view>
+          <view class="form-item">
+            <view class="form-label">年龄</view>
+            <input 
+              class="form-input" 
+              placeholder="请输入年龄" 
+              value="{{tempOtherInfo.age}}" 
+              bindinput="inputAge"
+              type="number"
+            />
+          </view>
+        </view>
+        
+        <!-- 编辑病历信息 -->
+        <view wx:if="{{editType === 'medicalRecord'}}">
+          <view class="form-item">
+            <view class="form-label">病历信息</view>
+            <textarea 
+              class="form-textarea" 
+              placeholder="请详细描述病情、诊断结果、治疗方案等信息" 
+              value="{{tempMedicalRecord}}" 
+              bindinput="inputMedicalRecord"
+              maxlength="500"
+              style="height: 200rpx;"
+            />
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-footer">
+        <view class="cancel-btn" bindtap="hideEditForm">
+          <text>取消</text>
+        </view>
+        <view class="save-btn" bindtap="{{editType === 'medicalRecord' ? 'saveMedicalRecord' : editType === 'nickname' ? 'saveNickname' : editType === 'userInfo' ? 'saveUserInfo' : editType === 'emergencyContact' ? 'saveEmergencyContact' : editType === 'address' ? 'saveAddress' : 'saveOtherInfo'}}">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "navigationBarBackgroundColor": "#4CAF50",
+  "navigationBarTitleText": "管理员管理",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "admin-tab-bar": "../../../components/admin-tab-bar/admin-tab-bar"
+  }
+}

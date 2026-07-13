@@ -1,0 +1,100 @@
+<!--pages/admin/admins/admins.wxml-->
+<view class="admins-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">管理员管理</text>
+    <button class="add-btn" bindtap="handleAddAdmin">
+      <icon type="add" size="18" color="#fff"/>
+      <text class="add-btn-text">添加管理员</text>
+    </button>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" class="search-icon"/>
+      <input 
+        placeholder="搜索用户名或姓名" 
+        value="{{searchValue}}"
+        bindinput="handleSearch"
+        class="input"
+      />
+      <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <!-- 管理员列表 -->
+  <view class="admins-list">
+    <block wx:if="{{filteredAdmins.length > 0}}">
+      <view 
+        wx:for="{{filteredAdmins}}" 
+        wx:key="adminId"
+        class="admin-item"
+      >
+        <view class="admin-header">
+          <view class="admin-info">
+            <view class="admin-meta">
+              <view class="admin-type-badge {{getRoleClass(item.role_type)}}">
+                {{getRoleText(item.role, item.role_type)}}
+              </view>
+              <view class="admin-status">
+                <text class="status-text {{item.status === 'active' ? 'active' : 'inactive'}}">
+                  {{item.status === 'active' ? '启用' : '禁用'}}
+                </text>
+              </view>
+            </view>
+            <view class="admin-account">
+              <text class="account-username">{{item.username}}</text>
+              <text class="account-name">{{item.name || '未设置姓名'}}</text>
+            </view>
+          </view>
+          <view class="admin-actions">
+            <button 
+              class="action-btn edit"
+              bindtap="handleEditAdmin"
+              data-admin_id="{{item.adminId}}"
+            >
+              编辑
+            </button>
+            <button 
+              class="action-btn log"
+              bindtap="handleViewLogs"
+              data-admin_id="{{item.adminId}}"
+            >
+              操作日志
+            </button>
+            <button 
+              class="action-btn delete"
+              bindtap="handleDeleteAdmin"
+              data-admin_id="{{item.adminId}}"
+            >
+              删除
+            </button>
+            <button 
+              class="action-btn status"
+              bindtap="handleToggleStatus"
+              data-admin_id="{{item.adminId}}"
+              data-status="{{item.status === 'active' ? 'inactive' : 'active'}}"
+            >
+              {{item.status === 'active' ? '禁用' : '启用'}}
+            </button>
+          </view>
+        </view>
+
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无管理员数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar current-page="admins"/>
+
+</view>

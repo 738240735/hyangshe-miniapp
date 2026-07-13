@@ -1,0 +1,114 @@
+<!-- pages/index/index.wxml -->
+<custom-navbar title="慧养社" show-back="false" backgroundColor="#4CAF50"></custom-navbar>
+
+<view class="container font-size-{{fontSize}}">
+  <!-- 顶部问候语 -->
+  <view class="header {{animations.greeting ? 'animate-in' : ''}}">
+    <view class="greeting">
+      <text class="greeting-text">{{greeting}}，{{userInfo ? userInfo.nickName : '爷爷/奶奶'}}</text>
+    </view>
+    <view class="current-time">{{currentTime}}</view>
+  </view>
+
+  <!-- 紧急求助 -->
+  <view class="sos-section card animate-in">
+    <view class="sos-title">紧急求助</view>
+    <view class="sos-btn-container">
+      <view 
+        class="sos-btn {{sosStatus === 'sending' ? 'sending' : sosStatus === 'success' ? 'success' : sosStatus === 'failed' ? 'failed' : ''}}" 
+        bindtouchstart="handleSOSLongPressStart"
+        bindtouchend="handleSOSLongPressEnd"
+        bindtouchcancel="handleSOSTouchCancel"
+        style="transform: {{sosPressed ? 'scale(0.95)' : 'scale(1)'}};"
+        disabled="{{sosStatus === 'sending'}}"
+      >
+        <text wx:if="{{sosStatus === 'sending'}}">发送中...</text>
+        <text wx:elif="{{sosStatus === 'success'}}">发送成功</text>
+        <text wx:elif="{{sosStatus === 'failed'}}">发送失败</text>
+        <text wx:else>SOS</text>
+      </view>
+      <text class="sos-hint" wx:if="{{sosStatus === 'idle'}}">点击触发紧急求助</text>
+      <text class="sos-hint sending" wx:if="{{sosStatus === 'sending'}}">正在联系家属...</text>
+      <text class="sos-hint success" wx:if="{{sosStatus === 'success'}}">求助已发送，等待救援</text>
+      <text class="sos-hint failed" wx:if="{{sosStatus === 'failed'}}">发送失败，请重试</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="service-section card {{animations.services ? 'animate-in' : ''}}">
+    <view class="section-title">生活服务</view>
+    <view class="service-grid">
+      <view class="service-item" bindtap="gotoLifeService">
+        <view class="service-icon bg-blue">
+          <text>🛠️</text>
+        </view>
+        <text class="service-name">生活服务</text>
+      </view>
+      <view class="service-item" bindtap="gotoHealthManagement">
+        <view class="service-icon bg-green">
+          <text>❤️</text>
+        </view>
+        <text class="service-name">健康管理</text>
+      </view>
+      <view class="service-item" bindtap="gotoCommunity">
+        <view class="service-icon bg-orange">
+          <text>📢</text>
+        </view>
+        <text class="service-name">社区公告</text>
+      </view>
+      <view class="service-item" bindtap="gotoProfile">
+        <view class="service-icon bg-blue">
+          <text>�</text>
+        </view>
+        <text class="service-name">我的</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康管理 -->
+  <view class="health-section card {{animations.health ? 'animate-in' : ''}}">
+    <view class="section-title">健康数据</view>
+    <view class="health-data">
+      <view class="health-item">
+        <view class="health-icon">
+          <text>🩸</text>
+        </view>
+        <view class="health-info">
+          <text class="health-label">血压</text>
+          <text class="health-value">{{healthData.bloodPressure || '未记录'}}</text>
+        </view>
+      </view>
+      <view class="health-item">
+        <view class="health-icon">
+          <text>🍬</text>
+        </view>
+        <view class="health-info">
+          <text class="health-label">血糖</text>
+          <text class="health-value">{{healthData.bloodSugar || '未记录'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="medication-section {{animations.medications ? 'animate-in' : ''}}">
+      <view class="medication-title">今日用药</view>
+      <view class="medication-list">
+        <view class="medication-item" wx:for="{{medications}}" wx:key="_id">
+          <view class="medication-icon">
+            <text>💊</text>
+          </view>
+          <view class="medication-info">
+            <text class="medication-name">{{item.name}}</text>
+            <text class="medication-time">{{item.time}}</text>
+          </view>
+          <view class="medication-reminder" wx:if="item.isReminder">
+            <text>🔔</text>
+          </view>
+        </view>
+        <view wx:if="{{medications.length === 0}}" class="empty-state">
+          <text>今日暂无用药提醒</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  </view>

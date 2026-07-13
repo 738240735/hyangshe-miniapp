@@ -1,0 +1,155 @@
+<!-- pages/agreement/agreement.wxml -->
+<view class="container">
+  <!-- 头部导航栏 -->
+  <view class="header animate-fade-in">
+    <view class="back-button" bindtap="goBack" animation="{{backButtonAnimation}}">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="title">{{title}}</view>
+    <view class="placeholder"></view>
+  </view>
+  
+  <!-- 协议内容 -->
+  <view class="content">
+    <view wx:if="{{type === 'user'}}" class="animate-fade-in">
+      <text class="welcome">欢迎您使用本小程序！</text>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.1s;">
+        <text class="section-title">1. 协议的接受</text>
+        <text class="section-content">本协议是您与【刘溜溜】（下称"我们"）之间关于您使用本小程序服务所订立的协议。</text>
+        <text class="section-content">您通过点击"同意并继续"或实际使用本服务，即表示您已充分阅读、理解并接受本协议的全部内容。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.2s;">
+        <text class="section-title">2. 服务内容</text>
+        <text class="section-content">本小程序提供【上门服务，信息存储】。</text>
+        <text class="section-content">我们保留根据实际情况调整、升级服务内容及设定服务门槛的权利。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.3s;">
+        <text class="section-title">3. 用户账号与安全</text>
+        <text class="section-content">3.1 您在使用本服务时需通过微信授权登录。</text>
+        <text class="section-content">您应妥善保管您的微信账号及验证信息，并对通过该账号进行的所有操作承担全部法律责任。</text>
+        <text class="section-content">3.2 任何盗取、非法占用他人账号及其他违反法律法规的行为，我们将有权停止服务并追究责任。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.4s;">
+        <text class="section-title">4. 用户行为规范</text>
+        <text class="section-content">您承诺在使用本服务时遵守法律法规，不得：</text>
+        <text class="section-content">• 发布、传播违法信息或进行任何危害网络安全的行为</text>
+        <text class="section-content">• 未经授权收集、抓取、滥用其他用户的信息</text>
+        <text class="section-content">• 利用程序漏洞或使用外挂、恶意软件干扰服务运行</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.5s;">
+        <text class="section-title">5. 免责声明</text>
+        <text class="section-content">5.1 我们将以"现状"和"可用"为基础提供服务，但不对服务在特定设备上的绝对持续稳定、无错误或安全作保证。</text>
+        <text class="section-content">5.2 在法律允许的最大范围内，我们不对因网络中断、黑客攻击、设备故障等不可抗力导致的损失承担责任。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.6s;">
+        <text class="section-title">6. 协议的终止与变更</text>
+        <text class="section-content">我们有权根据运营需要修改本协议，并在小程序内公布更新后的协议。</text>
+        <text class="section-content">若您继续使用服务，即视为同意修改后的协议。</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{type === 'privacy'}}" class="animate-fade-in">
+      <text class="welcome">引言</text>
+      <text class="section-content">我们深知个人信息对您的重要性，并承诺严格遵守法律法规，保护您的隐私安全。</text>
+      <text class="section-content">本协议将说明我们如何收集、使用、存储及保护您的个人信息。</text>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.1s;">
+        <text class="section-title">1. 我们收集的信息</text>
+        <text class="section-content">为保障小程序基本功能及服务优化，我们可能收集以下信息：</text>
+        
+        <view class="info-item">
+          <text class="info-label">信息类型：</text>
+          <text class="info-content">微信昵称、头像</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">用途说明：</text>
+          <text class="info-content">用于显示您的账号身份，提供个性化体验</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">是否必要：</text>
+          <text class="info-content">可选（您可拒绝）</text>
+        </view>
+        
+
+        
+        <view class="info-item">
+          <text class="info-label">信息类型：</text>
+          <text class="info-content">地理位置</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">用途说明：</text>
+          <text class="info-content">用于提供附近服务、配送定位</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">是否必要：</text>
+          <text class="info-content">仅在使用特定功能时请求</text>
+        </view>
+        
+        <view class="info-item">
+          <text class="info-label">信息类型：</text>
+          <text class="info-content">设备信息（型号、系统、唯一标识）</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">用途说明：</text>
+          <text class="info-content">用于安全风控、崩溃日志分析、兼容性适配</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">是否必要：</text>
+          <text class="info-content">必要</text>
+        </view>
+        
+        <view class="info-item">
+          <text class="info-label">信息类型：</text>
+          <text class="info-content">操作日志（点击记录、页面时长）</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">用途说明：</text>
+          <text class="info-content">用于优化产品体验、分析用户行为趋势</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">是否必要：</text>
+          <text class="info-content">必要</text>
+        </view>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.2s;">
+        <text class="section-title">2. 信息的使用与共享</text>
+        <text class="section-content">2.1 我们仅在本协议载明的目的范围内使用您的信息，不会向第三方出售或出租您的个人信息。</text>
+        <text class="section-content">2.2 为实现具体功能，我们可能将必要的信息共享给【微信支付、物流服务商、数据分析服务商】等合作伙伴，并要求其承担同等的保密义务。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.3s;">
+        <text class="section-title">3. 信息的存储与保护</text>
+        <text class="section-content">3.1 您的个人信息将存储于中华人民共和国境内的服务器，存储期限为实现目的所必需的最短时间，除非法律另有规定。</text>
+        <text class="section-content">3.2 我们使用符合行业标准的安全技术（如SSL/TLS加密传输、访问权限控制）来防止信息泄露、篡改或丢失。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.4s;">
+        <text class="section-title">4. 您的权利</text>
+        <text class="section-content">您有权：</text>
+        <text class="section-content">• 通过微信"发现-小程序-右上角菜单-关于"路径撤回授权</text>
+        <text class="section-content">• 通过【客服联系方式】要求查询、更正或删除您的个人信息</text>
+        <text class="section-content">• 关闭手机设置中的对应权限以停止信息收集</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.5s;">
+        <text class="section-title">5. 未成年人保护</text>
+        <text class="section-content">若您是14周岁以下的未成年人，您应在父母或监护人陪同下阅读并同意本协议；</text>
+        <text class="section-content">我们不会在明知的情况下单独收集未成年人的个人信息。</text>
+      </view>
+      
+      <view class="section animate-slide-up" style="animation-delay: 0.6s;">
+        <text class="section-title">6. 联系我们</text>
+        <text class="section-content">如对本协议有任何疑问或投诉，请通过以下方式与我们联系：</text>
+        <text class="section-content">客服邮箱：2944766581@qq.com</text>
+        <text class="section-content">客服电话：123456</text>
+      </view>
+    </view>
+  </view>
+</view>

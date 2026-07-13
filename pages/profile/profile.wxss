@@ -1,0 +1,1484 @@
+/* pages/profile/profile.wxss */
+/* 全局样式重置 */
+
+.container {
+  padding: 0;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 用户信息头部 - 渐变背景 */
+.user-info-section {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  padding: 60rpx 40rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰元素 */
+.user-info-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20rpx) rotate(5deg);
+  }
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.user-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.3);
+}
+
+.user-avatar text {
+  font-size: 50rpx;
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.user-avatar image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-details {
+  flex: 1;
+  
+  }
+
+.user-arrow {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 20rpx;
+  transition: transform 0.3s ease;
+}
+
+.user-header:hover .user-arrow {
+  transform: translateX(5rpx);
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  color: white;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 主内容区域 */
+.main-content {
+  padding: 0 30rpx 140rpx;
+  margin-top: -30rpx;
+}
+
+/* 信息section */
+.info-section {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-section:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  color: #333;
+  position: relative;
+  padding-left: 15rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background-color: #4CAF50;
+  border-radius: 3rpx;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.info-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2rpx;
+  background-color: #4CAF50;
+  transition: width 0.3s ease;
+}
+
+.info-item:hover {
+  padding-left: 10rpx;
+  background-color: rgba(76, 175, 80, 0.02);
+}
+
+.info-item:hover::after {
+  width: 100%;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.info-value {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 24rpx;
+  transition: color 0.3s ease;
+}
+
+.info-item:hover .info-value {
+  color: #4CAF50;
+}
+
+.arrow {
+  margin-left: 15rpx;
+  color: #999;
+  font-size: 20rpx;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.info-item:hover .arrow {
+  transform: translateX(5rpx);
+  color: #4CAF50;
+}
+
+/* 设置section */
+.settings-section {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.settings-section:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.15);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.setting-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2rpx;
+  background-color: #4CAF50;
+  transition: width 0.3s ease;
+}
+
+.setting-item:hover {
+  padding-left: 10rpx;
+  background-color: rgba(76, 175, 80, 0.02);
+}
+
+.setting-item:hover::after {
+  width: 100%;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.admin-status {
+  font-size: 20rpx;
+  color: #4CAF50;
+  margin-left: 10rpx;
+  font-weight: normal;
+}
+
+.setting-toggle {
+  display: flex;
+  align-items: center;
+}
+
+/* 字体大小调整 */
+.font-size-controls {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 15rpx;
+}
+
+.font-size-options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  padding: 0 20rpx;
+}
+
+.font-size-option {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #666;
+  transition: all 0.3s ease;
+  margin: 0 10rpx;
+  border: 2rpx solid transparent;
+}
+
+.font-size-option:hover {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.font-size-option.active {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+  border-color: #4CAF50;
+  box-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.3);
+}
+
+.font-size-slider {
+  padding: 0 20rpx;
+}
+
+/* 滑块样式 */
+slider {
+  width: 100%;
+}
+
+slider .wx-slider-handle {
+  width: 40rpx !important;
+  height: 40rpx !important;
+  border-radius: 50% !important;
+  background-color: #4CAF50 !important;
+  border: 4rpx solid white !important;
+  box-shadow: 0 2rpx 10rpx rgba(76, 175, 80, 0.5) !important;
+}
+
+slider .wx-slider-track {
+  background-color: #4CAF50 !important;
+  height: 8rpx !important;
+  border-radius: 4rpx !important;
+}
+
+slider .wx-slider-background {
+  background-color: #e0e0e0 !important;
+  height: 8rpx !important;
+  border-radius: 4rpx !important;
+}
+
+.setting-value {
+  color: #666;
+  font-size: 24rpx;
+  transition: color 0.3s ease;
+}
+
+.setting-item:hover .setting-value {
+  color: #4CAF50;
+}
+
+/* 退出登录 */
+.logout-btn {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 35rpx;
+  text-align: center;
+  margin-bottom: 50rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2rpx solid #FF4444;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 25rpx rgba(255, 68, 68, 0.2);
+  border-color: #ff3333;
+}
+
+.logout-btn:active {
+  transform: scale(0.98);
+  background-color: rgba(255, 68, 68, 0.05);
+}
+
+.logout-btn text {
+  font-size: 28rpx;
+  color: #FF4444;
+  font-weight: bold;
+}
+
+/* 编辑表单 */
+.edit-form {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.edit-form-container {
+  background-color: white;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 600rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  position: relative;
+}
+
+.form-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.form-content {
+  padding: 50rpx 40rpx;
+}
+
+.form-input {
+  font-size: 28rpx;
+  padding: 0 35rpx;
+  background-color: #f8f9fa;
+  border-radius: 15rpx;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 40rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  border: 2rpx solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 8rpx rgba(76, 175, 80, 0.1);
+  background-color: white;
+}
+
+.form-textarea {
+  font-size: 28rpx;
+  padding: 30rpx 35rpx;
+  background-color: #f8f9fa;
+  border-radius: 15rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 200rpx;
+  resize: none;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+  border: 2rpx solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 8rpx rgba(76, 175, 80, 0.1);
+  background-color: white;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+  font-weight: 500;
+}
+
+.radio-group {
+  display: flex;
+  gap: 60rpx;
+  margin-top: 10rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  font-size: 26rpx;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 15rpx 25rpx;
+  border-radius: 12rpx;
+}
+
+.radio-item:hover {
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* 自定义radio样式 */
+radio {
+  transform: scale(1.3);
+}
+
+radio .wx-radio-input {
+  width: 32rpx !important;
+  height: 32rpx !important;
+  border-radius: 50% !important;
+  border: 2rpx solid #e0e0e0 !important;
+  background-color: white !important;
+}
+
+radio .wx-radio-input.wx-radio-input-checked {
+  border-color: #4CAF50 !important;
+  background-color: white !important;
+}
+
+radio .wx-radio-input.wx-radio-input-checked::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 20rpx !important;
+  height: 20rpx !important;
+  border-radius: 50% !important;
+  background-color: #4CAF50 !important;
+}
+
+.form-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 40rpx 40rpx;
+  gap: 20rpx;
+}
+
+.cancel-btn {
+  flex: 1;
+  background-color: #f5f5f5;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: bold;
+  text-align: center;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  border: 2rpx solid #e0e0e0;
+}
+
+.cancel-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #d0d0d0;
+}
+
+.cancel-btn:active {
+  transform: scale(0.98);
+  background-color: #d0d0d0;
+}
+
+.save-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  text-align: center;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.3);
+}
+
+.save-btn:hover {
+  box-shadow: 0 6rpx 20rpx rgba(76, 175, 80, 0.4);
+  transform: translateY(-2rpx);
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 10rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 字体大小调整样式 */
+.font-size-small {
+  font-size: 24rpx;
+}
+
+.font-size-small .user-name {
+  font-size: 28rpx;
+}
+
+.font-size-small .section-title {
+  font-size: 24rpx;
+}
+
+.font-size-small .info-label,
+.font-size-small .setting-label {
+  font-size: 24rpx;
+}
+
+.font-size-small .info-value,
+.font-size-small .setting-value {
+  font-size: 22rpx;
+}
+
+.font-size-medium {
+  font-size: 26rpx;
+}
+
+.font-size-medium .user-name {
+  font-size: 32rpx;
+}
+
+.font-size-medium .section-title {
+  font-size: 28rpx;
+}
+
+.font-size-medium .info-label,
+.font-size-medium .setting-label {
+  font-size: 26rpx;
+}
+
+.font-size-medium .info-value,
+.font-size-medium .setting-value {
+  font-size: 24rpx;
+}
+
+.font-size-large {
+  font-size: 28rpx;
+}
+
+.font-size-large .user-name {
+  font-size: 36rpx;
+}
+
+.font-size-large .section-title {
+  font-size: 32rpx;
+}
+
+.font-size-large .info-label,
+.font-size-large .setting-label {
+  font-size: 28rpx;
+}
+
+.font-size-large .info-value,
+.font-size-large .setting-value {
+  font-size: 26rpx;
+}
+
+/* 绑定邀请码样式 */
+.binding-code-container {
+  margin: 30rpx 0;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+  border-radius: 20rpx;
+  border-left: 12rpx solid #4CAF50;
+  box-shadow: 0 4rpx 20rpx rgba(76, 175, 80, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.binding-code-container:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 25rpx rgba(76, 175, 80, 0.15);
+}
+
+.binding-code-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0) 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.binding-code-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+  display: block;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.binding-code {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin: 20rpx 0;
+  padding: 25rpx;
+  background-color: white;
+  border-radius: 15rpx;
+  text-align: center;
+  letter-spacing: 8rpx;
+  box-shadow: 0 2rpx 10rpx rgba(76, 175, 80, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.binding-code:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.2);
+}
+
+.binding-code:active {
+  transform: scale(0.98);
+}
+
+.binding-code-hint {
+  font-size: 22rpx;
+  color: #999;
+  line-height: 35rpx;
+  margin-top: 15rpx;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 320px) {
+  .user-info-section {
+    padding: 40rpx 30rpx 30rpx;
+  }
+  
+  .user-avatar {
+    width: 100rpx;
+    height: 100rpx;
+    margin-right: 30rpx;
+  }
+  
+  .user-avatar text {
+    font-size: 40rpx;
+  }
+  
+  .user-name {
+    font-size: 26rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .user-id {
+    font-size: 20rpx;
+  }
+  
+  .main-content {
+    padding: 0 20rpx 120rpx;
+    margin-top: -20rpx;
+  }
+  
+  .info-section,
+  .settings-section {
+    padding: 30rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .section-title {
+    font-size: 22rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .info-item,
+  .setting-item {
+    padding: 20rpx 0;
+  }
+  
+  .info-label,
+  .setting-label {
+    font-size: 22rpx;
+  }
+  
+  .info-value,
+  .setting-value {
+    font-size: 20rpx;
+  }
+  
+  .logout-btn {
+    padding: 25rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .logout-btn text {
+    font-size: 24rpx;
+  }
+  
+  .binding-code-container {
+    margin: 20rpx 0;
+    padding: 30rpx;
+  }
+  
+  .binding-code-label {
+    font-size: 24rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .binding-code {
+    font-size: 30rpx;
+    margin: 15rpx 0;
+    padding: 20rpx;
+    letter-spacing: 6rpx;
+  }
+  
+  .binding-code-hint {
+    font-size: 20rpx;
+    line-height: 30rpx;
+    margin-top: 10rpx;
+  }
+  
+  .font-size-options {
+    margin-bottom: 20rpx;
+    padding: 0 10rpx;
+  }
+  
+  .font-size-option {
+    padding: 10rpx;
+    font-size: 20rpx;
+    margin: 0 5rpx;
+  }
+  
+  .form-header {
+    padding: 35rpx;
+  }
+  
+  .form-title {
+    font-size: 26rpx;
+  }
+  
+  .form-content {
+    padding: 40rpx 30rpx;
+  }
+  
+  .form-input {
+    font-size: 24rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .form-textarea {
+    font-size: 24rpx;
+    height: 160rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .form-label {
+    font-size: 24rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .cancel-btn,
+  .save-btn {
+    padding: 24rpx;
+    font-size: 24rpx;
+  }
+  
+  .radio-item {
+    font-size: 24rpx;
+    padding: 10rpx 20rpx;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  .user-info-section {
+    padding: 50rpx 35rpx 35rpx;
+  }
+  
+  .user-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    margin-right: 35rpx;
+  }
+  
+  .user-avatar text {
+    font-size: 45rpx;
+  }
+  
+  .user-name {
+    font-size: 28rpx;
+    margin-bottom: 12rpx;
+  }
+  
+  .user-id {
+    font-size: 22rpx;
+  }
+  
+  .main-content {
+    padding: 0 25rpx 130rpx;
+    margin-top: -25rpx;
+  }
+  
+  .info-section,
+  .settings-section {
+    padding: 35rpx;
+    margin-bottom: 25rpx;
+  }
+  
+  .section-title {
+    font-size: 24rpx;
+    margin-bottom: 25rpx;
+  }
+  
+  .info-item,
+  .setting-item {
+    padding: 25rpx 0;
+  }
+  
+  .info-label,
+  .setting-label {
+    font-size: 24rpx;
+  }
+  
+  .info-value,
+  .setting-value {
+    font-size: 22rpx;
+  }
+  
+  .logout-btn {
+    padding: 30rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .logout-btn text {
+    font-size: 26rpx;
+  }
+  
+  .binding-code-container {
+    margin: 25rpx 0;
+    padding: 35rpx;
+  }
+  
+  .binding-code-label {
+    font-size: 26rpx;
+    margin-bottom: 12rpx;
+  }
+  
+  .binding-code {
+    font-size: 32rpx;
+    margin: 18rpx 0;
+    padding: 22rpx;
+    letter-spacing: 7rpx;
+  }
+  
+  .binding-code-hint {
+    font-size: 21rpx;
+    line-height: 32rpx;
+    margin-top: 12rpx;
+  }
+  
+  .font-size-options {
+    margin-bottom: 25rpx;
+    padding: 0 15rpx;
+  }
+  
+  .font-size-option {
+    padding: 12rpx;
+    font-size: 22rpx;
+    margin: 0 8rpx;
+  }
+  
+  .form-header {
+    padding: 40rpx;
+  }
+  
+  .form-title {
+    font-size: 28rpx;
+  }
+  
+  .form-content {
+    padding: 45rpx 35rpx;
+  }
+  
+  .form-input {
+    font-size: 26rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-bottom: 35rpx;
+  }
+  
+  .form-textarea {
+    font-size: 26rpx;
+    height: 180rpx;
+    margin-bottom: 35rpx;
+  }
+  
+  .form-label {
+    font-size: 25rpx;
+    margin-bottom: 18rpx;
+  }
+  
+  .cancel-btn,
+  .save-btn {
+    padding: 26rpx;
+    font-size: 26rpx;
+  }
+  
+  .radio-item {
+    font-size: 25rpx;
+    padding: 12rpx 22rpx;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  .user-info-section {
+    padding: 55rpx 40rpx 40rpx;
+  }
+  
+  .user-avatar {
+    width: 130rpx;
+    height: 130rpx;
+    margin-right: 40rpx;
+  }
+  
+  .user-avatar text {
+    font-size: 48rpx;
+  }
+  
+  .user-name {
+    font-size: 30rpx;
+    margin-bottom: 14rpx;
+  }
+  
+  .user-id {
+    font-size: 23rpx;
+  }
+  
+  .main-content {
+    padding: 0 30rpx 140rpx;
+    margin-top: -30rpx;
+  }
+  
+  .info-section,
+  .settings-section {
+    padding: 38rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .section-title {
+    font-size: 26rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .info-item,
+  .setting-item {
+    padding: 28rpx 0;
+  }
+  
+  .info-label,
+  .setting-label {
+    font-size: 25rpx;
+  }
+  
+  .info-value,
+  .setting-value {
+    font-size: 23rpx;
+  }
+  
+  .logout-btn {
+    padding: 32rpx;
+    margin-bottom: 45rpx;
+  }
+  
+  .logout-btn text {
+    font-size: 27rpx;
+  }
+  
+  .binding-code-container {
+    margin: 28rpx 0;
+    padding: 38rpx;
+  }
+  
+  .binding-code-label {
+    font-size: 27rpx;
+    margin-bottom: 14rpx;
+  }
+  
+  .binding-code {
+    font-size: 34rpx;
+    margin: 20rpx 0;
+    padding: 24rpx;
+    letter-spacing: 8rpx;
+  }
+  
+  .binding-code-hint {
+    font-size: 22rpx;
+    line-height: 34rpx;
+    margin-top: 14rpx;
+  }
+  
+  .font-size-options {
+    margin-bottom: 28rpx;
+    padding: 0 18rpx;
+  }
+  
+  .font-size-option {
+    padding: 14rpx;
+    font-size: 23rpx;
+    margin: 0 10rpx;
+  }
+  
+  .form-header {
+    padding: 42rpx;
+  }
+  
+  .form-title {
+    font-size: 29rpx;
+  }
+  
+  .form-content {
+    padding: 48rpx 38rpx;
+  }
+  
+  .form-input {
+    font-size: 27rpx;
+    height: 95rpx;
+    line-height: 95rpx;
+    margin-bottom: 38rpx;
+  }
+  
+  .form-textarea {
+    font-size: 27rpx;
+    height: 190rpx;
+    margin-bottom: 38rpx;
+  }
+  
+  .form-label {
+    font-size: 26rpx;
+    margin-bottom: 19rpx;
+  }
+  
+  .cancel-btn,
+  .save-btn {
+    padding: 28rpx;
+    font-size: 27rpx;
+  }
+  
+  .radio-item {
+    font-size: 26rpx;
+    padding: 14rpx 24rpx;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 767px) {
+  .user-info-section {
+    padding: 60rpx 45rpx 45rpx;
+  }
+  
+  .user-avatar {
+    width: 140rpx;
+    height: 140rpx;
+    margin-right: 45rpx;
+  }
+  
+  .user-avatar text {
+    font-size: 50rpx;
+  }
+  
+  .user-name {
+    font-size: 32rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .user-id {
+    font-size: 24rpx;
+  }
+  
+  .main-content {
+    padding: 0 35rpx 150rpx;
+    margin-top: -35rpx;
+  }
+  
+  .info-section,
+  .settings-section {
+    padding: 40rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .section-title {
+    font-size: 27rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .info-item,
+  .setting-item {
+    padding: 30rpx 0;
+  }
+  
+  .info-label,
+  .setting-label {
+    font-size: 26rpx;
+  }
+  
+  .info-value,
+  .setting-value {
+    font-size: 24rpx;
+  }
+  
+  .logout-btn {
+    padding: 35rpx;
+    margin-bottom: 50rpx;
+  }
+  
+  .logout-btn text {
+    font-size: 28rpx;
+  }
+  
+  .binding-code-container {
+    margin: 30rpx 0;
+    padding: 40rpx;
+  }
+  
+  .binding-code-label {
+    font-size: 28rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .binding-code {
+    font-size: 36rpx;
+    margin: 22rpx 0;
+    padding: 25rpx;
+    letter-spacing: 8rpx;
+  }
+  
+  .binding-code-hint {
+    font-size: 23rpx;
+    line-height: 35rpx;
+    margin-top: 15rpx;
+  }
+  
+  .font-size-options {
+    margin-bottom: 30rpx;
+    padding: 0 20rpx;
+  }
+  
+  .font-size-option {
+    padding: 15rpx;
+    font-size: 24rpx;
+    margin: 0 10rpx;
+  }
+  
+  .form-header {
+    padding: 45rpx;
+  }
+  
+  .form-title {
+    font-size: 30rpx;
+  }
+  
+  .form-content {
+    padding: 50rpx 40rpx;
+  }
+  
+  .form-input {
+    font-size: 28rpx;
+    height: 100rpx;
+    line-height: 100rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .form-textarea {
+    font-size: 28rpx;
+    height: 200rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .form-label {
+    font-size: 26rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .cancel-btn,
+  .save-btn {
+    padding: 30rpx;
+    font-size: 28rpx;
+  }
+  
+  .radio-item {
+    font-size: 26rpx;
+    padding: 15rpx 25rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .user-info-section {
+    padding: 70rpx 50rpx 50rpx;
+  }
+  
+  .user-avatar {
+    width: 150rpx;
+    height: 150rpx;
+    margin-right: 50rpx;
+  }
+  
+  .user-avatar text {
+    font-size: 55rpx;
+  }
+  
+  .user-name {
+    font-size: 34rpx;
+    margin-bottom: 16rpx;
+  }
+  
+  .user-id {
+    font-size: 25rpx;
+  }
+  
+  .main-content {
+    padding: 0 40rpx 160rpx;
+    margin-top: -40rpx;
+  }
+  
+  .info-section,
+  .settings-section {
+    padding: 45rpx;
+    margin-bottom: 35rpx;
+  }
+  
+  .section-title {
+    font-size: 28rpx;
+    margin-bottom: 35rpx;
+  }
+  
+  .info-item,
+  .setting-item {
+    padding: 32rpx 0;
+  }
+  
+  .info-label,
+  .setting-label {
+    font-size: 27rpx;
+  }
+  
+  .info-value,
+  .setting-value {
+    font-size: 25rpx;
+  }
+  
+  .logout-btn {
+    padding: 38rpx;
+    margin-bottom: 60rpx;
+  }
+  
+  .logout-btn text {
+    font-size: 30rpx;
+  }
+  
+  .binding-code-container {
+    margin: 35rpx 0;
+    padding: 45rpx;
+  }
+  
+  .binding-code-label {
+    font-size: 30rpx;
+    margin-bottom: 16rpx;
+  }
+  
+  .binding-code {
+    font-size: 38rpx;
+    margin: 25rpx 0;
+    padding: 28rpx;
+    letter-spacing: 10rpx;
+  }
+  
+  .binding-code-hint {
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin-top: 16rpx;
+  }
+  
+  .font-size-options {
+    margin-bottom: 35rpx;
+    padding: 0 25rpx;
+  }
+  
+  .font-size-option {
+    padding: 16rpx;
+    font-size: 25rpx;
+    margin: 0 12rpx;
+  }
+  
+  .form-header {
+    padding: 50rpx;
+  }
+  
+  .form-title {
+    font-size: 32rpx;
+  }
+  
+  .form-content {
+    padding: 55rpx 45rpx;
+  }
+  
+  .form-input {
+    font-size: 29rpx;
+    height: 110rpx;
+    line-height: 110rpx;
+    margin-bottom: 45rpx;
+  }
+  
+  .form-textarea {
+    font-size: 29rpx;
+    height: 220rpx;
+    margin-bottom: 45rpx;
+  }
+  
+  .form-label {
+    font-size: 28rpx;
+    margin-bottom: 22rpx;
+  }
+  
+  .cancel-btn,
+  .save-btn {
+    padding: 32rpx;
+    font-size: 29rpx;
+  }
+  
+  .radio-item {
+    font-size: 28rpx;
+    padding: 16rpx 28rpx;
+  }
+}
+
+/* 加载动画 */
+.loading {
+  display: inline-block;
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid rgba(76, 175, 80, 0.3);
+  border-radius: 50%;
+  border-top-color: #4CAF50;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

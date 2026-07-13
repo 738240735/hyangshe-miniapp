@@ -1,0 +1,218 @@
+<!-- pages/admin/content/content.wxml -->
+<view class="content-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">内容管理</text>
+    <button wx:if="{{isLoggedIn}}" class="add-btn" bindtap="handleAddContent">
+      <icon type="add" size="18" color="#fff"/>
+      <text class="add-btn-text">发布内容</text>
+    </button>
+  </view>
+
+  <!-- 搜索和筛选栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" class="search-icon"/>
+      <input 
+        placeholder="搜索标题、内容或作者" 
+        value="{{searchValue}}"
+        bindinput="handleSearch"
+        class="input"
+      />
+      <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{typeFilter === 'all' ? 'active' : ''}}"
+      data-type="all"
+      bindtap="handleTypeFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-tab {{typeFilter === 'announcement' ? 'active' : ''}}"
+      data-type="announcement"
+      bindtap="handleTypeFilter"
+    >
+      公告
+    </view>
+    
+    <view 
+      class="filter-tab {{typeFilter === 'news' ? 'active' : ''}}"
+      data-type="news"
+      bindtap="handleTypeFilter"
+    >
+      新闻
+    </view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="content-list">
+    <block wx:if="{{filteredContents.length > 0}}">
+      <view 
+        wx:for="{{filteredContents}}" 
+        wx:key="_id"
+        class="content-item"
+      >
+        <view class="content-header">
+          <view class="content-meta">
+            <view class="content-type-badge {{getTypeClass(item.type)}}">
+              {{getTypeText(item.type)}}
+            </view>
+            <view class="content-date">{{formatTime(item.createdAt)}}</view>
+          </view>
+          <view class="content-actions">
+            <button 
+              class="action-btn edit"
+              bindtap="handleEditContent"
+              data-contentid="{{item._id}}"
+            >
+              编辑
+            </button>
+            <button 
+              class="action-btn delete"
+              bindtap="handleDeleteContent"
+              data-contentid="{{item._id}}"
+            >
+              删除
+            </button>
+          </view>
+        </view>
+        <view class="content-title" bindtap="handleViewDetails" data-contentid="{{item._id}}">
+          {{item.title}}
+        </view>
+        <view class="content-summary" bindtap="handleViewDetails" data-contentid="{{item._id}}">
+          {{item.summary || item.content.substring(0, 100) + '...'}}
+        </view>
+        <view class="content-footer">
+          <view class="content-author">
+            <icon type="user" size="12" color="#999"/>
+            <text class="author-text">{{item.author || '系统'}}</text>
+          </view>
+          <view class="content-stats">
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无内容数据</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <van-loading type="spinner" color="#1677FF" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 编辑表单弹窗 -->
+  <view wx:if="{{showEditForm}}" class="edit-form-overlay">
+    <view class="edit-form-container">
+      <!-- 表单头部 -->
+      <view class="form-header">
+        <text class="form-title">{{editingContent._id ? '编辑内容' : '发布内容'}}</text>
+        <button class="close-btn" bindtap="closeEditForm">×</button>
+      </view>
+
+      <!-- 表单内容 -->
+      <view class="form-content">
+        <!-- 内容类型 -->
+        <view class="form-item">
+          <text class="form-label">内容类型</text>
+          <view class="form-input">
+            <picker bindchange="handleTypeChange" value="{{typeIndex}}" range="{{typeOptions}}" range-key="label">
+              <view class="picker">
+                {{selectedType.label || '请选择内容类型'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <!-- 标题 -->
+        <view class="form-item">
+          <text class="form-label">标题</text>
+          <view class="form-input">
+            <input 
+              placeholder="请输入标题" 
+              value="{{editingContent.title}}" 
+              bindinput="handleInput" 
+              data-field="title"
+              class="input"
+            />
+          </view>
+        </view>
+
+        <!-- 摘要 -->
+        <view class="form-item">
+          <text class="form-label">摘要</text>
+          <view class="form-input">
+            <textarea 
+              placeholder="请输入摘要（可选）" 
+              value="{{editingContent.summary}}" 
+              bindinput="handleInput" 
+              data-field="summary"
+              class="textarea"
+              maxlength="200"
+            />
+            <text class="count">{{editingContent.summary.length}}/200</text>
+          </view>
+        </view>
+
+        <!-- 内容 -->
+        <view class="form-item">
+          <text class="form-label">内容</text>
+          <view class="form-input">
+            <textarea 
+              placeholder="请输入内容" 
+              value="{{editingContent.content}}" 
+              bindinput="handleInput" 
+              data-field="content"
+              class="textarea content-textarea"
+              maxlength="5000"
+            />
+            <text class="count">{{editingContent.content.length}}/5000</text>
+          </view>
+        </view>
+
+        <!-- 作者 -->
+        <view class="form-item">
+          <text class="form-label">作者</text>
+          <view class="form-input">
+            <input 
+              placeholder="请输入作者" 
+              value="{{editingContent.author}}" 
+              bindinput="handleInput" 
+              data-field="author"
+              class="input"
+            />
+          </view>
+        </view>
+
+        <!-- 封面图 -->
+        <view class="form-item">
+          <text class="form-label">封面图</text>
+          <view class="form-input">
+            <button class="upload-btn" bindtap="handleUploadImage">
+              {{editingContent.coverImage ? '更换封面图' : '上传封面图'}}
+            </button>
+            <image wx:if="{{editingContent.coverImage}}" src="{{editingContent.coverImage}}" class="cover-image" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 表单底部 -->
+      <view class="form-footer">
+        <button class="cancel-btn" bindtap="closeEditForm">取消</button>
+        <button class="save-btn" bindtap="handleSave">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+
+</view>

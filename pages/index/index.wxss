@@ -1,0 +1,962 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 20rpx 20rpx 180rpx;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+  min-height: 100vh;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 动画效果 */
+.animate-in {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20rpx);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 卡片悬停效果 */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 顶部问候语 */
+.header {
+  margin-bottom: 24rpx;
+}
+
+.greeting {
+  margin-bottom: 12rpx;
+}
+
+.greeting-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+}
+
+.current-time {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 紧急求助 */
+.sos-section {
+  text-align: center;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.sos-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  color: #333;
+}
+
+.sos-btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sos-btn {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background-color: #FF4444;
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(255, 68, 68, 0.4);
+  margin-bottom: 20rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sos-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.sos-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 3rpx 8rpx rgba(255, 68, 68, 0.4);
+}
+
+/* 紧急求助按钮状态样式 */
+.sos-btn.sending {
+  background-color: #FF9800;
+  animation: pulse 1.5s infinite;
+}
+
+.sos-btn.success {
+  background-color: #4CAF50;
+}
+
+.sos-btn.failed {
+  background-color: #F44336;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20rpx rgba(255, 152, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+  }
+}
+
+.sos-hint {
+  font-size: 20rpx;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.sos-hint.sending {
+  color: #FF9800;
+  font-weight: 500;
+  animation: blink 1s infinite;
+}
+
+.sos-hint.success {
+  color: #4CAF50;
+  font-weight: 500;
+}
+
+.sos-hint.failed {
+  color: #F44336;
+  font-weight: 500;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.sos-btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* 功能入口 */
+.service-section {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  position: relative;
+  padding-left: 12rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4rpx;
+  height: 24rpx;
+  background-color: #4CAF50;
+  border-radius: 2rpx;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 12rpx;
+  transition: all 0.3s ease;
+  border-radius: 12rpx;
+  background-color: white;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #f0f0f0;
+  min-height: 150rpx;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.service-item:active {
+  background-color: #f9f9f9;
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.08);
+}
+
+.service-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.service-item:hover .service-icon {
+  transform: scale(1.05);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.service-name {
+  font-size: 20rpx;
+  color: #333;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 背景色类 */
+.bg-blue {
+  background-color: #E3F2FD;
+}
+
+.bg-green {
+  background-color: #E8F5E9;
+}
+
+.bg-orange {
+  background-color: #FFF3E0;
+}
+
+.bg-purple {
+  background-color: #F3E5F5;
+}
+
+/* 健康管理 */
+.health-section {
+  margin-bottom: 24rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.health-data {
+  display: flex;
+  gap: 24rpx;
+  margin: 30rpx 0;
+}
+
+.health-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  gap: 16rpx;
+}
+
+.health-icon {
+  width: 60rpx;
+  height: 60rpx;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.health-icon text {
+  font-size: 28rpx;
+}
+
+.health-info {
+  flex: 1;
+}
+
+.health-label {
+  font-size: 20rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.health-value {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.medication-section {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.medication-title {
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.medication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.medication-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  gap: 16rpx;
+  transition: all 0.2s ease;
+}
+
+.medication-item:active {
+  background-color: #f0f0f0;
+}
+
+.medication-icon {
+  width: 52rpx;
+  height: 52rpx;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.medication-icon text {
+  font-size: 24rpx;
+}
+
+.medication-info {
+  flex: 1;
+}
+
+.medication-name {
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.medication-time {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.medication-reminder {
+  font-size: 24rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 20rpx;
+  color: #999;
+  font-size: 22rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 320px) {
+  .container {
+    padding: 16rpx 16rpx 120rpx;
+  }
+  
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12rpx;
+  }
+  
+  .sos-btn {
+    width: 140rpx;
+    height: 140rpx;
+    font-size: 28rpx;
+  }
+  
+  .greeting-text {
+    font-size: 24rpx;
+  }
+  
+  .current-time {
+    font-size: 20rpx;
+  }
+  
+  .section-title {
+    font-size: 22rpx;
+  }
+  
+  .service-item {
+    padding: 12rpx 8rpx;
+    min-height: 120rpx;
+  }
+  
+  .service-icon {
+    width: 50rpx;
+    height: 50rpx;
+    font-size: 28rpx;
+  }
+  
+  .service-name {
+    font-size: 18rpx;
+  }
+  
+  .health-data {
+    gap: 16rpx;
+  }
+  
+  .health-item {
+    padding: 16rpx;
+  }
+  
+  .health-icon {
+    width: 50rpx;
+    height: 50rpx;
+  }
+  
+  .health-icon text {
+    font-size: 24rpx;
+  }
+  
+  .health-label {
+    font-size: 18rpx;
+  }
+  
+  .health-value {
+    font-size: 22rpx;
+  }
+  
+  .medication-title {
+    font-size: 20rpx;
+  }
+  
+  .medication-item {
+    padding: 16rpx;
+  }
+  
+  .medication-icon {
+    width: 44rpx;
+    height: 44rpx;
+  }
+  
+  .medication-icon text {
+    font-size: 20rpx;
+  }
+  
+  .medication-name {
+    font-size: 20rpx;
+  }
+  
+  .medication-time {
+    font-size: 18rpx;
+  }
+  
+  .sos-title {
+    font-size: 22rpx;
+  }
+  
+  .sos-hint {
+    font-size: 18rpx;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  .container {
+    padding: 18rpx 18rpx 130rpx;
+  }
+  
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14rpx;
+  }
+  
+  .sos-btn {
+    width: 150rpx;
+    height: 150rpx;
+    font-size: 30rpx;
+  }
+  
+  .greeting-text {
+    font-size: 26rpx;
+  }
+  
+  .current-time {
+    font-size: 21rpx;
+  }
+  
+  .section-title {
+    font-size: 23rpx;
+  }
+  
+  .service-item {
+    padding: 14rpx 10rpx;
+    min-height: 135rpx;
+  }
+  
+  .service-icon {
+    width: 55rpx;
+    height: 55rpx;
+    font-size: 30rpx;
+  }
+  
+  .service-name {
+    font-size: 19rpx;
+  }
+  
+  .health-data {
+    gap: 20rpx;
+  }
+  
+  .health-item {
+    padding: 18rpx;
+  }
+  
+  .health-icon {
+    width: 55rpx;
+    height: 55rpx;
+  }
+  
+  .health-icon text {
+    font-size: 26rpx;
+  }
+  
+  .health-label {
+    font-size: 19rpx;
+  }
+  
+  .health-value {
+    font-size: 23rpx;
+  }
+  
+  .medication-title {
+    font-size: 21rpx;
+  }
+  
+  .medication-item {
+    padding: 18rpx;
+  }
+  
+  .medication-icon {
+    width: 48rpx;
+    height: 48rpx;
+  }
+  
+  .medication-icon text {
+    font-size: 22rpx;
+  }
+  
+  .medication-name {
+    font-size: 21rpx;
+  }
+  
+  .medication-time {
+    font-size: 19rpx;
+  }
+  
+  .sos-title {
+    font-size: 23rpx;
+  }
+  
+  .sos-hint {
+    font-size: 19rpx;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  .container {
+    padding: 20rpx 20rpx 140rpx;
+  }
+  
+  .service-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16rpx;
+  }
+  
+  .sos-btn {
+    width: 160rpx;
+    height: 160rpx;
+    font-size: 32rpx;
+  }
+  
+  .greeting-text {
+    font-size: 28rpx;
+  }
+  
+  .current-time {
+    font-size: 22rpx;
+  }
+  
+  .section-title {
+    font-size: 24rpx;
+  }
+  
+  .service-item {
+    padding: 16rpx 12rpx;
+    min-height: 140rpx;
+  }
+  
+  .service-icon {
+    width: 60rpx;
+    height: 60rpx;
+    font-size: 32rpx;
+  }
+  
+  .service-name {
+    font-size: 20rpx;
+  }
+  
+  .health-data {
+    gap: 22rpx;
+  }
+  
+  .health-item {
+    padding: 20rpx;
+  }
+  
+  .health-icon {
+    width: 60rpx;
+    height: 60rpx;
+  }
+  
+  .health-icon text {
+    font-size: 28rpx;
+  }
+  
+  .health-label {
+    font-size: 20rpx;
+  }
+  
+  .health-value {
+    font-size: 24rpx;
+  }
+  
+  .medication-title {
+    font-size: 22rpx;
+  }
+  
+  .medication-item {
+    padding: 20rpx;
+  }
+  
+  .medication-icon {
+    width: 52rpx;
+    height: 52rpx;
+  }
+  
+  .medication-icon text {
+    font-size: 24rpx;
+  }
+  
+  .medication-name {
+    font-size: 22rpx;
+  }
+  
+  .medication-time {
+    font-size: 20rpx;
+  }
+  
+  .sos-title {
+    font-size: 24rpx;
+  }
+  
+  .sos-hint {
+    font-size: 20rpx;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 767px) {
+  .container {
+    padding: 22rpx 22rpx 150rpx;
+    max-width: 100%;
+  }
+  
+  .service-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18rpx;
+    display: grid;
+    width: 100%;
+  }
+  
+  .sos-btn {
+    width: 170rpx;
+    height: 170rpx;
+    font-size: 34rpx;
+  }
+  
+  .greeting-text {
+    font-size: 30rpx;
+  }
+  
+  .current-time {
+    font-size: 23rpx;
+  }
+  
+  .section-title {
+    font-size: 25rpx;
+  }
+  
+  .service-item {
+    padding: 18rpx 14rpx;
+    min-height: 150rpx;
+  }
+  
+  .service-icon {
+    width: 65rpx;
+    height: 65rpx;
+    font-size: 34rpx;
+  }
+  
+  .service-name {
+    font-size: 21rpx;
+  }
+  
+  .health-data {
+    gap: 24rpx;
+  }
+  
+  .health-item {
+    padding: 22rpx;
+  }
+  
+  .health-icon {
+    width: 65rpx;
+    height: 65rpx;
+  }
+  
+  .health-icon text {
+    font-size: 30rpx;
+  }
+  
+  .health-label {
+    font-size: 21rpx;
+  }
+  
+  .health-value {
+    font-size: 25rpx;
+  }
+  
+  .medication-title {
+    font-size: 23rpx;
+  }
+  
+  .medication-item {
+    padding: 22rpx;
+  }
+  
+  .medication-icon {
+    width: 56rpx;
+    height: 56rpx;
+  }
+  
+  .medication-icon text {
+    font-size: 26rpx;
+  }
+  
+  .medication-name {
+    font-size: 23rpx;
+  }
+  
+  .medication-time {
+    font-size: 21rpx;
+  }
+  
+  .sos-title {
+    font-size: 25rpx;
+  }
+  
+  .sos-hint {
+    font-size: 21rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 24rpx 24rpx 160rpx;
+  }
+  
+  .service-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20rpx;
+  }
+  
+  .sos-btn {
+    width: 180rpx;
+    height: 180rpx;
+    font-size: 36rpx;
+  }
+  
+  .greeting-text {
+    font-size: 32rpx;
+  }
+  
+  .current-time {
+    font-size: 24rpx;
+  }
+  
+  .section-title {
+    font-size: 26rpx;
+  }
+  
+  .service-item {
+    padding: 20rpx 16rpx;
+    min-height: 160rpx;
+  }
+  
+  .service-icon {
+    width: 70rpx;
+    height: 70rpx;
+    font-size: 36rpx;
+  }
+  
+  .service-name {
+    font-size: 22rpx;
+  }
+  
+  .health-data {
+    gap: 28rpx;
+  }
+  
+  .health-item {
+    padding: 24rpx;
+  }
+  
+  .health-icon {
+    width: 70rpx;
+    height: 70rpx;
+  }
+  
+  .health-icon text {
+    font-size: 32rpx;
+  }
+  
+  .health-label {
+    font-size: 22rpx;
+  }
+  
+  .health-value {
+    font-size: 26rpx;
+  }
+  
+  .medication-title {
+    font-size: 24rpx;
+  }
+  
+  .medication-item {
+    padding: 24rpx;
+  }
+  
+  .medication-icon {
+    width: 60rpx;
+    height: 60rpx;
+  }
+  
+  .medication-icon text {
+    font-size: 28rpx;
+  }
+  
+  .medication-name {
+    font-size: 24rpx;
+  }
+  
+  .medication-time {
+    font-size: 22rpx;
+  }
+  
+  .sos-title {
+    font-size: 26rpx;
+  }
+  
+  .sos-hint {
+    font-size: 22rpx;
+  }
+}

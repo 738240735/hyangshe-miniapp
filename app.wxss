@@ -1,0 +1,878 @@
+/* 全局样式 */
+page {
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 32rpx;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  /* 安全区域适配 */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 安全区域工具类 */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-inset {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* 底部导航栏安全区域适配 */
+.tab-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 响应式基础样式 */
+page, view, text, button, input, image, scroll-view, swiper, swiper-item, navigator, picker, checkbox, radio, label, canvas, video, audio, map, form, slider, switch, textarea, progress, modal, action-sheet, icon, rich-text, official-account, web-view, camera, editor, subscription-message, share-element, sticky, match-media {
+  box-sizing: border-box;
+}
+
+/* 容器样式 */
+.container {
+  width: 100%;
+  padding: 0 20rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 响应式网格 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10rpx;
+}
+
+.col {
+  flex: 1;
+  padding: 0 10rpx;
+  box-sizing: border-box;
+}
+
+/* Flexbox工具类 */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.align-end {
+  align-items: flex-end;
+}
+
+.align-stretch {
+  align-items: stretch;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 320px) {
+  page {
+    font-size: 14px;
+  }
+  
+  .section-title {
+    font-size: 16px;
+  }
+  
+  .btn-primary,
+  .btn-danger {
+    font-size: 14px;
+    padding: 10px;
+  }
+  
+  .input {
+    font-size: 14px;
+    padding: 10px;
+  }
+  
+  .container {
+    padding: 0 16rpx;
+  }
+  
+  .card {
+    padding: 12px;
+  }
+  
+  .list-item {
+    padding: 12px;
+  }
+  
+  .health-value {
+    font-size: 20px;
+  }
+  
+  .service-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  page {
+    font-size: 15px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+  }
+  
+  .btn-primary,
+  .btn-danger {
+    font-size: 15px;
+    padding: 12px;
+  }
+  
+  .input {
+    font-size: 15px;
+    padding: 12px;
+  }
+  
+  .container {
+    padding: 0 18rpx;
+  }
+  
+  .card {
+    padding: 14px;
+  }
+  
+  .list-item {
+    padding: 14px;
+  }
+  
+  .health-value {
+    font-size: 22px;
+  }
+  
+  .service-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  page {
+    font-size: 16px;
+  }
+  
+  .section-title {
+    font-size: 19px;
+  }
+  
+  .btn-primary,
+  .btn-danger {
+    font-size: 16px;
+    padding: 13px;
+  }
+  
+  .input {
+    font-size: 16px;
+    padding: 13px;
+  }
+  
+  .container {
+    padding: 0 20rpx;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .list-item {
+    padding: 15px;
+  }
+  
+  .health-value {
+    font-size: 23px;
+  }
+  
+  .service-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 23px;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 767px) {
+  page {
+    font-size: 17px;
+  }
+  
+  .section-title {
+    font-size: 20px;
+  }
+  
+  .btn-primary,
+  .btn-danger {
+    font-size: 17px;
+    padding: 14px;
+  }
+  
+  .input {
+    font-size: 17px;
+    padding: 14px;
+  }
+  
+  .container {
+    padding: 0 22rpx;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .list-item {
+    padding: 16px;
+  }
+  
+  .health-value {
+    font-size: 24px;
+  }
+  
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  page {
+    font-size: 18px;
+  }
+  
+  .container {
+    max-width: 720px;
+    padding: 0 24rpx;
+  }
+  
+  .section-title {
+    font-size: 22px;
+  }
+  
+  .btn-primary,
+  .btn-danger {
+    font-size: 18px;
+    padding: 16px;
+  }
+  
+  .input {
+    font-size: 18px;
+    padding: 16px;
+  }
+  
+  .card {
+    padding: 18px;
+  }
+  
+  .list-item {
+    padding: 18px;
+  }
+  
+  .health-value {
+    font-size: 26px;
+  }
+  
+  .service-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 26px;
+  }
+}
+
+/* 适老化样式 */
+.elder-mode {
+  font-size: 18px !important;
+}
+
+.elder-mode text {
+  font-size: 18px !important;
+}
+
+.elder-mode button {
+  font-size: 18px !important;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  padding: 24rpx;
+  text-align: center;
+  margin: 20rpx 0;
+}
+
+.btn-danger {
+  background-color: #FF4444;
+  color: white;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  padding: 24rpx;
+  text-align: center;
+  margin: 20rpx 0;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+/* 标题样式 */
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin: 32rpx 0 24rpx 0;
+  color: #333;
+}
+
+/* 输入框样式 */
+.input {
+  border: 2rpx solid #ddd;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  margin: 16rpx 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 列表样式 */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background-color: white;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+/* 紧急求助按钮样式 */
+.sos-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #FF4444;
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 16rpx rgba(255, 68, 68, 0.3);
+}
+
+/* 服务图标样式 */
+.service-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 32rpx;
+  font-size: 48rpx;
+}
+
+/* 健康数据样式 */
+.health-data {
+  display: flex;
+  justify-content: space-around;
+  margin: 32rpx 0;
+}
+
+.health-item {
+  text-align: center;
+}
+
+.health-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.health-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* 社区活动样式 */
+.activity-item {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.activity-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.activity-time {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+/* 个人中心样式 */
+.profile-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  background-color: white;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.profile-label {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.profile-value {
+  font-size: 32rpx;
+  color: #666;
+}
+
+/* 加载样式 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  color: #666;
+}
+
+/* 错误提示样式 */
+.error {
+  padding: 32rpx;
+  background-color: #fff3f3;
+  color: #ff4444;
+  border-radius: 16rpx;
+  margin: 20rpx 0;
+  text-align: center;
+}
+
+/* 成功提示样式 */
+.success {
+  padding: 32rpx;
+  background-color: #f0fff4;
+  color: #4CAF50;
+  border-radius: 16rpx;
+  margin: 20rpx 0;
+  text-align: center;
+}
+
+/* 全局字体大小调整样式 */
+.font-size-small {
+  font-size: 28rpx;
+}
+
+.font-size-small .greeting-text {
+  font-size: 40rpx;
+}
+
+.font-size-small .section-title,
+.font-size-small .sos-title,
+.font-size-small .medication-title {
+  font-size: 32rpx;
+}
+
+.font-size-small .current-time,
+.font-size-small .sos-hint,
+.font-size-small .service-name,
+.font-size-small .health-label,
+.font-size-small .health-value,
+.font-size-small .medication-name,
+.font-size-small .medication-time,
+.font-size-small .activity-title,
+.font-size-small .activity-time {
+  font-size: 28rpx;
+}
+
+.font-size-medium {
+  font-size: 32rpx;
+}
+
+.font-size-medium .greeting-text {
+  font-size: 48rpx;
+}
+
+.font-size-medium .section-title,
+.font-size-medium .sos-title,
+.font-size-medium .medication-title {
+  font-size: 36rpx;
+}
+
+.font-size-medium .current-time,
+.font-size-medium .sos-hint,
+.font-size-medium .service-name,
+.font-size-medium .health-label,
+.font-size-medium .medication-name,
+.font-size-medium .medication-time,
+.font-size-medium .activity-title,
+.font-size-medium .activity-time {
+  font-size: 32rpx;
+}
+
+.font-size-medium .health-value {
+  font-size: 56rpx;
+}
+
+.font-size-large {
+  font-size: 36rpx;
+}
+
+.font-size-large .greeting-text {
+  font-size: 56rpx;
+}
+
+.font-size-large .section-title,
+.font-size-large .sos-title,
+.font-size-large .medication-title {
+  font-size: 40rpx;
+}
+
+.font-size-large .current-time,
+.font-size-large .sos-hint,
+.font-size-large .service-name,
+.font-size-large .health-label,
+.font-size-large .medication-name,
+.font-size-large .medication-time,
+.font-size-large .activity-title,
+.font-size-large .activity-time {
+  font-size: 36rpx;
+}
+
+.font-size-large .health-value {
+  font-size: 64rpx;
+}
+
+/* 生活服务页面字体大小调整 */
+.font-size-small .service-type-item .service-name {
+  font-size: 28rpx;
+}
+
+.font-size-small .service-type-item .service-desc {
+  font-size: 24rpx;
+}
+
+.font-size-small .order-item .order-service,
+.font-size-small .order-item .order-status,
+.font-size-small .order-item .info-label,
+.font-size-small .order-item .info-value,
+.font-size-small .order-item .order-time {
+  font-size: 28rpx;
+}
+
+.font-size-medium .service-type-item .service-name {
+  font-size: 32rpx;
+}
+
+.font-size-medium .service-type-item .service-desc {
+  font-size: 28rpx;
+}
+
+.font-size-medium .order-item .order-service,
+.font-size-medium .order-item .order-status,
+.font-size-medium .order-item .info-label,
+.font-size-medium .order-item .info-value,
+.font-size-medium .order-item .order-time {
+  font-size: 32rpx;
+}
+
+.font-size-large .service-type-item .service-name {
+  font-size: 36rpx;
+}
+
+.font-size-large .service-type-item .service-desc {
+  font-size: 32rpx;
+}
+
+.font-size-large .order-item .order-service,
+.font-size-large .order-item .order-status,
+.font-size-large .order-item .info-label,
+.font-size-large .order-item .info-value,
+.font-size-large .order-item .order-time {
+  font-size: 36rpx;
+}
+
+/* 健康管理页面字体大小调整 */
+.font-size-small .health-form .form-label,
+.font-size-small .health-form .form-input,
+.font-size-small .health-form .submit-btn text,
+.font-size-small .medication-item .medication-name,
+.font-size-small .medication-item .medication-time,
+.font-size-small .health-record-item .record-time,
+.font-size-small .health-record-item .record-label,
+.font-size-small .health-record-item .record-value {
+  font-size: 28rpx;
+}
+
+.font-size-medium .health-form .form-label,
+.font-size-medium .health-form .form-input,
+.font-size-medium .health-form .submit-btn text,
+.font-size-medium .medication-item .medication-name,
+.font-size-medium .medication-item .medication-time,
+.font-size-medium .health-record-item .record-time,
+.font-size-medium .health-record-item .record-label,
+.font-size-medium .health-record-item .record-value {
+  font-size: 32rpx;
+}
+
+.font-size-large .health-form .form-label,
+.font-size-large .health-form .form-input,
+.font-size-large .health-form .submit-btn text,
+.font-size-large .medication-item .medication-name,
+.font-size-large .medication-item .medication-time,
+.font-size-large .health-record-item .record-time,
+.font-size-large .health-record-item .record-label,
+.font-size-large .health-record-item .record-value {
+  font-size: 36rpx;
+}
+
+/* 社区页面字体大小调整 */
+.font-size-small .tab-item text,
+.font-size-small .notice-item .notice-title,
+.font-size-small .notice-item .notice-date,
+.font-size-small .notice-item .notice-content,
+.font-size-small .notice-item .notice-author,
+.font-size-small .help-item .help-title,
+.font-size-small .help-item .help-status,
+.font-size-small .help-item .help-content,
+.font-size-small .help-item .help-author,
+.font-size-small .help-item .help-date,
+.font-size-small .activity-item .activity-title,
+.font-size-small .activity-item .activity-time,
+.font-size-small .activity-item .activity-location,
+.font-size-small .activity-item .activity-description,
+.font-size-small .activity-item .join-btn text,
+.font-size-small .news-item .news-title,
+.font-size-small .news-item .news-date,
+.font-size-small .news-item .news-content,
+.font-size-small .news-item .news-author {
+  font-size: 28rpx;
+}
+
+.font-size-medium .tab-item text,
+.font-size-medium .notice-item .notice-title,
+.font-size-medium .notice-item .notice-date,
+.font-size-medium .notice-item .notice-content,
+.font-size-medium .notice-item .notice-author,
+.font-size-medium .help-item .help-title,
+.font-size-medium .help-item .help-status,
+.font-size-medium .help-item .help-content,
+.font-size-medium .help-item .help-author,
+.font-size-medium .help-item .help-date,
+.font-size-medium .activity-item .activity-title,
+.font-size-medium .activity-item .activity-time,
+.font-size-medium .activity-item .activity-location,
+.font-size-medium .activity-item .activity-description,
+.font-size-medium .activity-item .join-btn text,
+.font-size-medium .news-item .news-title,
+.font-size-medium .news-item .news-date,
+.font-size-medium .news-item .news-content,
+.font-size-medium .news-item .news-author {
+  font-size: 32rpx;
+}
+
+.font-size-large .tab-item text,
+.font-size-large .notice-item .notice-title,
+.font-size-large .notice-item .notice-date,
+.font-size-large .notice-item .notice-content,
+.font-size-large .notice-item .notice-author,
+.font-size-large .help-item .help-title,
+.font-size-large .help-item .help-status,
+.font-size-large .help-item .help-content,
+.font-size-large .help-item .help-author,
+.font-size-large .help-item .help-date,
+.font-size-large .activity-item .activity-title,
+.font-size-large .activity-item .activity-time,
+.font-size-large .activity-item .activity-location,
+.font-size-large .activity-item .activity-description,
+.font-size-large .activity-item .join-btn text,
+.font-size-large .news-item .news-title,
+.font-size-large .news-item .news-date,
+.font-size-large .news-item .news-content,
+.font-size-large .news-item .news-author {
+  font-size: 36rpx;
+}
+
+/* 底部导航栏美化样式 */
+.tab-bar {
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  border-top-left-radius: 40rpx;
+  border-top-right-radius: 40rpx;
+  overflow: hidden;
+}
+
+/* 导航栏图标样式 */
+.tab-bar-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 导航栏文字样式 */
+.tab-bar-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 导航栏选中状态样式 */
+.tab-bar-item.active {
+  animation: tabBarActive 0.3s ease-in-out;
+}
+
+@keyframes tabBarActive {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 适配不同屏幕尺寸的导航栏 */
+@media (max-width: 375px) {
+  .tab-bar-text {
+    font-size: 22rpx;
+  }
+  
+  .tab-bar-icon {
+    width: 44rpx;
+    height: 44rpx;
+  }
+}
+
+@media (min-width: 414px) {
+  .tab-bar-text {
+    font-size: 26rpx;
+  }
+  
+  .tab-bar-icon {
+    width: 52rpx;
+    height: 52rpx;
+  }
+}
+
+/* 首页按钮样式 */
+.home-btn {
+  padding: 16rpx;
+  cursor: pointer;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  box-shadow: none;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.home-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+  box-shadow: none;
+}
+
+.home-btn:active {
+  transform: scale(0.95);
+  transition: all 0.1s ease;
+}
+
+.home-icon {
+  font-size: 36rpx;
+  color: #fff;
+  text-shadow: none;
+}
+
+/* 适配不同屏幕尺寸的首页按钮 */
+@media (max-width: 375px) {
+  .home-btn {
+    padding: 14rpx;
+    margin-left: 12rpx;
+  }
+  
+  .home-icon {
+    font-size: 32rpx;
+  }
+}
+
+@media (min-width: 414px) {
+  .home-btn {
+    padding: 18rpx;
+    margin-left: 20rpx;
+  }
+  
+  .home-icon {
+    font-size: 40rpx;
+  }
+}

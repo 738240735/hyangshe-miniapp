@@ -1,0 +1,139 @@
+<!-- pages/admin/admin-edit/admin-edit.wxml -->
+<view class="admin-edit-container">
+
+  <!-- 表单区域 -->
+  <view class="form-container">
+    <form bindsubmit="handleSubmit">
+      <!-- 用户名 -->
+      <view class="form-item">
+        <text class="form-label">用户名</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入用户名" 
+          value="{{formData.username}}"
+          bindinput="handleInput" 
+          data-field="username"
+          required
+        />
+      </view>
+
+      <!-- 密码 -->
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input 
+          wx:if="{{!isEdit}}"
+          class="form-input" 
+          placeholder="请输入密码" 
+          value="{{formData.password}}"
+          bindinput="handleInput" 
+          data-field="password"
+          type="password"
+          required
+        />
+        <input 
+          wx:else
+          class="form-input" 
+          placeholder="请输入密码（留空表示不修改）" 
+          value="{{formData.password}}"
+          bindinput="handleInput" 
+          data-field="password"
+          type="password"
+        />
+        <text wx:if="isEdit" class="form-hint">留空表示不修改密码</text>
+      </view>
+
+      <!-- 姓名 -->
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入姓名" 
+          value="{{formData.name}}"
+          bindinput="handleInput" 
+          data-field="name"
+          required
+        />
+      </view>
+
+      <!-- 电话 -->
+      <view class="form-item">
+        <text class="form-label">电话</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入电话" 
+          value="{{formData.phone}}"
+          bindinput="handleInput" 
+          data-field="phone"
+          type="number"
+          required
+        />
+      </view>
+
+      <!-- 角色类型 -->
+      <view class="form-item">
+        <text class="form-label">角色类型</text>
+        <radio-group bindchange="handleRoleTypeChange">
+          <label class="radio-item">
+            <radio 
+              value="0" 
+              checked="{{formData.role_type == 0}}" 
+            />
+            <text>超级管理员</text>
+          </label>
+          <label class="radio-item">
+            <radio 
+              value="1" 
+              checked="{{formData.role_type == 1}}" 
+            />
+            <text>商家总管</text>
+          </label>
+          <label class="radio-item">
+            <radio 
+              value="2" 
+              checked="{{formData.role_type == 2}}" 
+            />
+            <text>运营客服</text>
+          </label>
+          <label class="radio-item">
+            <radio 
+              value="3" 
+              checked="{{formData.role_type == 3}}" 
+            />
+            <text>护理主管</text>
+          </label>
+          <label class="radio-item">
+            <radio 
+              value="4" 
+              checked="{{formData.role_type == 4}}" 
+            />
+            <text>工作人员</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <!-- OpenID (仅非超级管理员需要) -->
+      <view class="form-item" wx:if="{{formData.role_type !== 0}}">
+        <text class="form-label">OpenID</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入管理员的OpenID" 
+          value="{{formData.openid}}"
+          bindinput="handleInput" 
+          data-field="openid"
+          required
+        />
+        <text class="form-hint">管理员的OpenID用于白名单验证</text>
+      </view>
+
+      <!-- 提交按钮 -->
+      <button 
+        class="submit-btn" 
+        formType="submit" 
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        {{isEdit ? '保存修改' : '添加管理员'}}
+      </button>
+    </form>
+  </view>
+</view>

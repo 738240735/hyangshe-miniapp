@@ -1,0 +1,146 @@
+<view class="health-management-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">健康管理</text>
+    <view class="header-actions">
+      <view class="time-range-selector">
+        <view class="range-item {{timeRange === 7 ? 'active' : ''}}" bindtap="switchTimeRange" data-range="7">近7天</view>
+        <view class="range-item {{timeRange === 30 ? 'active' : ''}}" bindtap="switchTimeRange" data-range="30">近30天</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预警统计卡片 -->
+  <view class="alert-stats-container">
+    <view class="stat-card alert">
+      <view class="stat-icon">⚠️</view>
+      <view class="stat-info">
+        <text class="stat-value">{{alertStats.total || 0}}</text>
+        <text class="stat-label">异常记录</text>
+      </view>
+    </view>
+    <view class="stat-card warning">
+      <view class="stat-icon">🔴</view>
+      <view class="stat-info">
+        <text class="stat-value">{{alertStats.highBloodPressure || 0}}</text>
+        <text class="stat-label">高血压</text>
+      </view>
+    </view>
+    <view class="stat-card danger">
+      <view class="stat-icon">🩸</view>
+      <view class="stat-info">
+        <text class="stat-value">{{alertStats.highBloodSugar || 0}}</text>
+        <text class="stat-label">高血糖</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 老人健康列表 -->
+  <view class="elders-section">
+    <view class="section-header">
+      <text class="section-title">老人健康监测</text>
+      <view class="filter-tabs">
+        <view class="tab-item {{filterType === 'all' ? 'active' : ''}}" bindtap="switchFilter" data-type="all">全部</view>
+        <view class="tab-item {{filterType === 'alert' ? 'active' : ''}}" bindtap="switchFilter" data-type="alert">异常</view>
+      </view>
+    </view>
+
+    <!-- 老人列表 -->
+    <view class="elders-list">
+      <block wx:if="{{filteredElders.length > 0}}">
+        <view 
+          wx:for="{{filteredElders}}" 
+          wx:key="_id"
+          class="elder-item {{item.hasAlert ? 'alert' : ''}}"
+          bindtap="viewElderDetail"
+          data-elder-id="{{item._id}}"
+        >
+          <view class="elder-avatar">
+            <text class="avatar-text">{{item.realName ? item.realName.charAt(0) : '老'}}</text>
+            <view wx:if="{{item.hasAlert}}" class="alert-badge">!</view>
+          </view>
+          <view class="elder-info">
+            <view class="elder-name-row">
+              <text class="elder-name">{{item.realName || item.nickname || '未命名'}}</text>
+              <view class="alert-tags">
+                <view wx:if="{{item.alertTypes && item.alertTypes.includes('highBloodPressure')}}" class="alert-tag bp">血压异常</view>
+                <view wx:if="{{item.alertTypes && item.alertTypes.includes('highBloodSugar')}}" class="alert-tag bs">血糖异常</view>
+              </view>
+            </view>
+            <view class="elder-health-brief">
+              <text class="health-item" wx:if="{{item.latestBloodPressure}}">
+                血压: {{item.latestBloodPressure.systolic}}/{{item.latestBloodPressure.diastolic}}
+              </text>
+              <text class="health-item" wx:if="{{item.latestBloodSugar}}">
+                血糖: {{item.latestBloodSugar.value}}mmol/L
+              </text>
+            </view>
+            <view class="elder-update-time">
+              <text class="update-text">更新: {{formatTime(item.lastHealthUpdate)}}</text>
+            </view>
+          </view>
+          <view class="elder-action">
+            <text class="arrow-icon">›</text>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-state">
+        <icon type="info" size="48" color="#999"/>
+        <text class="empty-text">暂无老人数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统一底部导航 -->
+  <admin-tab-bar activeTab="{{activeTab}}" adminInfo="{{adminInfo}}" bind:tabChange="handleTabChange"></admin-tab-bar>
+
+</view>
+
+<!-- 老人健康详情弹窗 -->
+<view wx:if="{{showDetailModal}}" class="detail-modal">
+  <view class="modal-mask" bindtap="closeDetailModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{selectedElder.realName || selectedElder.nickname || '老人详情'}}</text>
+      <text class="modal-close" bindtap="closeDetailModal">×</text>
+    </view>
+    <view class="modal-body">
+      <!-- 健康数据详情 -->
+      <view class="detail-section">
+        <text class="section-title">最近健康数据</text>
+        <view class="health-records">
+          <block wx:if="{{selectedElder.healthRecords && selectedElder.healthRecords.length > 0}}">
+            <view 
+              wx:for="{{selectedElder.healthRecords}}" 
+              wx:key="index"
+              class="record-item {{item.isAlert ? 'alert' : ''}}"
+            >
+              <view class="record-date">{{formatDate(item.createdAt)}}</view>
+              <view class="record-data">
+                <view wx:if="{{item.bloodPressure}}" class="data-item">
+                  <text class="data-label">血压:</text>
+                  <text class="data-value">
+                    {{item.bloodPressure.systolic ? (item.bloodPressure.systolic + '/' + item.bloodPressure.diastolic) : item.bloodPressure}} mmHg
+                  </text>
+                </view>
+                <view wx:if="{{item.bloodSugar}}" class="data-item">
+                  <text class="data-label">血糖:</text>
+                  <text class="data-value">
+                    {{item.bloodSugar.value ? item.bloodSugar.value : item.bloodSugar}} mmol/L
+                  </text>
+                </view>
+                <view wx:if="{{item.heartRate}}" class="data-item">
+                  <text class="data-label">心率:</text>
+                  <text class="data-value">{{item.heartRate}} 次/分</text>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view wx:else class="no-records">
+            <text>暂无健康记录</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

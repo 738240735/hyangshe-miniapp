@@ -1,0 +1,82 @@
+<!-- pages/familyIndex/familyIndex.wxml -->
+<custom-navbar title="家属端" show-back="false" backgroundColor="#4CAF50">
+  <view slot="left" class="home-btn" bindtap="gotoHome">
+    <text class="home-icon">🏠</text>
+  </view>
+</custom-navbar>
+
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 首页内容 -->
+  <view wx:else class="content">
+    <!-- 顶部问候语 -->
+    <view class="header">
+      <text class="greeting">您好，{{userInfo.nickname || '家属'}}</text>
+      <text class="sub-greeting">欢迎回来，查看老人的健康状况</text>
+    </view>
+
+    <!-- 健康数据概览 -->
+    <view bindtap="gotoHealthDetail" class="health-overview card-animation" animation="{{animations.healthCard ? 'fadeInUp' : ''}}">
+      <view class="section-title">
+        <text class="title-text">健康数据</text>
+        <text class="more-text">查看详情 ></text>
+      </view>
+      <view class="health-cards">
+        <view class="health-card">
+          <text class="health-label">血压</text>
+          <text class="health-value">{{healthData.bloodPressure || '暂无数据'}}</text>
+        </view>
+        <view class="health-card">
+          <text class="health-label">血糖</text>
+          <text class="health-value">{{healthData.bloodSugar || '暂无数据'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 紧急求助记录 -->
+    <view class="emergency-section card-animation" animation="{{animations.emergencyCard ? 'fadeInUp' : ''}}">
+      <view class="section-title">
+        <text class="title-text">紧急求助</text>
+      </view>
+      <view wx:if="{{emergencyAlerts.length > 0}}" class="emergency-list">
+        <view wx:for="{{emergencyAlerts}}" wx:key="id" class="emergency-item">
+          <view class="emergency-info">
+            <text class="emergency-type">{{item.type}}</text>
+            <text class="emergency-time">{{item.time}}</text>
+            <text wx:if="{{item.locationDesc}}" class="emergency-location">位置: {{item.locationDesc}}</text>
+            <text wx:elif="{{item.location}}" class="emergency-location">位置: 有位置信息</text>
+          </view>
+          <view class="emergency-actions">
+            <text class="emergency-status {{item.status === '已处理' ? 'resolved' : 'active'}}">{{item.status}}</text>
+            <button wx:if="{{item.status !== '已处理'}}" bindtap="processEmergency" data-id="{{item.id}}" class="action-btn process-btn">处理</button>
+            <button wx:if="{{item.location}}" bindtap="viewElderLocation" data-id="{{item.id}}" class="action-btn location-btn">查看位置</button>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">📞</text>
+        <text class="empty-text">暂无紧急求助记录</text>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="quick-actions card-animation" animation="{{animations.actionCards ? 'fadeInUp' : ''}}">
+      <view bindtap="gotoServiceBooking" class="action-card">
+        <text class="action-icon">🛎️</text>
+        <text class="action-text">服务预约</text>
+      </view>
+      <view bindtap="gotoHealthDetail" class="action-card">
+        <text class="action-icon">📊</text>
+        <text class="action-text">健康管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <family-tab-bar activeTab="home"></family-tab-bar>
+</view>

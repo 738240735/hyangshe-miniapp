@@ -1,0 +1,50 @@
+<custom-navbar title="管理员登录" show-back="false" backgroundColor="#4CAF50">
+  <view slot="left" class="home-btn" bindtap="goToHome">
+    <text class="home-icon">🏠</text>
+  </view>
+</custom-navbar>
+
+<view class="login-container">
+  <view class="login-header">
+    <view class="logo">
+      <text class="logo-text">管理</text>
+    </view>
+    <text class="title">管理员登录</text>
+    <text class="subtitle">智慧社区养老服务管理系统</text>
+  </view>
+  
+  <view class="login-form">
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input 
+        class="input" 
+        placeholder="请输入管理员用户名" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input 
+        class="input" 
+        placeholder="请输入管理员密码" 
+        password="{{true}}" 
+        value="{{password}}" 
+        bindinput="onPasswordInput"
+      />
+    </view>
+    
+    <button 
+      class="login-button" 
+      type="primary" 
+      bindtap="onLogin"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+    
+    
+  </view>
+</view>

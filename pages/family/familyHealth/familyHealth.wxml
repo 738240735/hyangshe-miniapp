@@ -1,0 +1,231 @@
+<!-- pages/familyHealth/familyHealth.wxml -->
+<custom-navbar title="健康管理" show-back="true" backgroundColor="#4CAF50"></custom-navbar>
+
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 标签切换 -->
+  <view wx:else class="tab-container">
+    <view class="tabs">
+      <view 
+        class="tab {{selectedTab === 'records' ? 'active' : ''}}" 
+        data-tab="records" 
+        bindtap="switchTab"
+      >
+        <text class="tab-text">健康记录</text>
+      </view>
+      <view 
+        class="tab {{selectedTab === 'medications' ? 'active' : ''}}" 
+        data-tab="medications" 
+        bindtap="switchTab"
+      >
+        <text class="tab-text">用药提醒</text>
+      </view>
+      <view 
+        class="tab {{selectedTab === 'medicalRecord' ? 'active' : ''}}" 
+        data-tab="medicalRecord" 
+        bindtap="switchTab"
+      >
+        <text class="tab-text">病历信息</text>
+      </view>
+    </view>
+
+    <!-- 健康记录内容 -->
+    <view wx:if="{{selectedTab === 'records'}}" class="tab-content">
+      <!-- 图表区域 -->
+      <view wx:if="{{chartData && chartData.categories.length > 0}}" class="chart-section">
+        <view class="chart-title">健康数据趋势</view>
+        <view class="chart-container">
+          <view class="chart-legend">
+            <view wx:for="{{chartData.series}}" wx:key="name" class="legend-item">
+              <view class="legend-dot" style="background-color: {{item.color}}"></view>
+              <text class="legend-text">{{item.name}} ({{item.unit}})</text>
+            </view>
+          </view>
+          <view class="chart-content">
+            <!-- 左侧Y轴 - 血压 -->
+            <view class="chart-y-axis left">
+              <text class="y-label">180</text>
+              <text class="y-label">135</text>
+              <text class="y-label">90</text>
+              <text class="y-label">45</text>
+              <text class="y-label">0</text>
+            </view>
+            <!-- 中间折线图 -->
+            <view class="chart-line">
+              <view class="chart-grid">
+                <view wx:for="{{4}}" wx:key="index" class="grid-line"></view>
+              </view>
+              <view class="chart-lines">
+                <!-- 收缩压折线 -->
+                <view class="chart-line-series" style="stroke: {{chartData.series[0].color}}">
+                  <view class="chart-points">
+                    <view wx:for="{{chartData.series[0].data}}" wx:key="index" 
+                          class="chart-point" 
+                          style="left: {{index / (chartData.series[0].data.length - 1) * 100}}%; bottom: {{item}}%; background-color: {{chartData.series[0].color}}">
+                    </view>
+                  </view>
+                  <svg class="chart-line-path" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline 
+                      points="{{getLinePoints(chartData.series[0].data)}}" 
+                      fill="none" 
+                      stroke="{{chartData.series[0].color}}" 
+                      stroke-width="2" 
+                    />
+                  </svg>
+                </view>
+                <!-- 舒张压折线 -->
+                <view class="chart-line-series" style="stroke: {{chartData.series[1].color}}">
+                  <view class="chart-points">
+                    <view wx:for="{{chartData.series[1].data}}" wx:key="index" 
+                          class="chart-point" 
+                          style="left: {{index / (chartData.series[1].data.length - 1) * 100}}%; bottom: {{item}}%; background-color: {{chartData.series[1].color}}">
+                    </view>
+                  </view>
+                  <svg class="chart-line-path" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline 
+                      points="{{getLinePoints(chartData.series[1].data)}}" 
+                      fill="none" 
+                      stroke="{{chartData.series[1].color}}" 
+                      stroke-width="2" 
+                    />
+                  </svg>
+                </view>
+                <!-- 血糖折线 -->
+                <view class="chart-line-series" style="stroke: {{chartData.series[2].color}}">
+                  <view class="chart-points">
+                    <view wx:for="{{chartData.series[2].data}}" wx:key="index" 
+                          class="chart-point" 
+                          style="left: {{index / (chartData.series[2].data.length - 1) * 100}}%; bottom: {{item}}%; background-color: {{chartData.series[2].color}}">
+                    </view>
+                  </view>
+                  <svg class="chart-line-path" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline 
+                      points="{{getLinePoints(chartData.series[2].data)}}" 
+                      fill="none" 
+                      stroke="{{chartData.series[2].color}}" 
+                      stroke-width="2" 
+                    />
+                  </svg>
+                </view>
+              </view>
+              <!-- X轴标签 -->
+              <view class="chart-x-axis">
+                <view wx:for="{{chartData.categories}}" wx:key="index" 
+                      class="x-label" 
+                      style="left: {{index / (chartData.categories.length - 1) * 100}}%">
+                  {{item}}
+                </view>
+              </view>
+            </view>
+            <!-- 右侧Y轴 - 血糖 -->
+            <view class="chart-y-axis right">
+              <text class="y-label">10</text>
+              <text class="y-label">8</text>
+              <text class="y-label">6</text>
+              <text class="y-label">4</text>
+              <text class="y-label">2</text>
+              <text class="y-label">0</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view wx:if="{{healthRecords.length > 0}}" class="records-list">
+        <view wx:for="{{healthRecords}}" wx:key="_id" class="record-item">
+          <view class="record-header">
+            <text class="record-date">{{formatDate(item.createdAt)}}</text>
+          </view>
+          <view class="record-body">
+            <view wx:if="{{item.bloodPressure}}" class="record-item-detail">
+              <text class="record-label">血压</text>
+              <text class="record-value">{{item.bloodPressure}}</text>
+            </view>
+            <view wx:if="{{item.bloodSugar}}" class="record-item-detail">
+              <text class="record-label">血糖</text>
+              <text class="record-value">{{item.bloodSugar}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">暂无健康记录</text>
+      </view>
+    </view>
+
+    <!-- 用药提醒内容 -->
+    <view wx:if="{{selectedTab === 'medications'}}" class="tab-content">
+      <view wx:if="{{medications.length > 0}}" class="medications-list">
+        <view wx:for="{{medications}}" wx:key="_id" class="medication-item">
+          <view class="medication-info">
+            <text class="medication-name">{{item.name}}</text>
+            <text class="medication-time">{{item.time}}</text>
+          </view>
+          <view class="medication-status {{item.isReminder ? 'reminder-enabled' : 'reminder-disabled'}}">
+            <text>{{item.isReminder ? '已开启提醒' : '未开启提醒'}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">💊</text>
+        <text class="empty-text">暂无用药提醒</text>
+      </view>
+    </view>
+
+    <!-- 病历信息内容 -->
+    <view wx:if="{{selectedTab === 'medicalRecord'}}" class="tab-content">
+      <view class="medical-record-container">
+        <view class="medical-record-header">
+          <text class="medical-record-title">病历信息</text>
+          <view class="edit-btn" bindtap="showMedicalRecordEdit">
+            <text>编辑</text>
+          </view>
+        </view>
+        <view class="medical-record-content">
+          <text wx:if="{{elderInfo.medicalRecord}}" class="medical-record-text">{{elderInfo.medicalRecord}}</text>
+          <view wx:else class="empty-state">
+            <text class="empty-icon">📋</text>
+            <text class="empty-text">暂无病历信息，请点击编辑按钮添加</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 病历编辑弹窗 -->
+  <view wx:if="{{showMedicalRecordEdit}}" class="edit-form">
+    <view class="edit-form-container">
+      <view class="form-header">
+        <view class="form-title">编辑病历信息</view>
+      </view>
+      <view class="form-content">
+        <view class="form-item">
+          <view class="form-label">病历信息</view>
+          <textarea 
+            class="form-textarea" 
+            placeholder="请详细描述病情、诊断结果、治疗方案等信息" 
+            value="{{tempMedicalRecord}}" 
+            bindinput="inputMedicalRecord"
+            maxlength="500"
+          />
+        </view>
+      </view>
+      <view class="form-footer">
+        <view class="cancel-btn" bindtap="hideMedicalRecordEdit">
+          <text>取消</text>
+        </view>
+        <view class="save-btn" bindtap="saveMedicalRecord">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <family-tab-bar activeTab="home"></family-tab-bar>
+</view>

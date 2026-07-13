@@ -1,0 +1,37 @@
+<!-- pages/services/noticeDetail/noticeDetail.wxml -->
+<custom-navbar title="{{title}}" show-back="true" backgroundColor="#4CAF50"></custom-navbar>
+
+<view class="container font-size-{{fontSize}}">
+  
+  <!-- 返回按钮 -->
+  <view class="back-button-container">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-icon">←</text>
+      <text class="back-text">返回</text>
+    </view>
+  </view>
+  
+  <view class="content card-animation">
+    <view class="detail-header">
+      <view class="detail-title">{{detail.title}}</view>
+      <view class="detail-meta">
+        <view class="detail-date">
+          <text class="meta-icon">📅</text>
+          {{detail.date}}
+        </view>
+      </view>
+    </view>
+    
+    <view class="detail-content">
+      <view class="content-section">
+        <view class="section-title">公告内容</view>
+        <view class="section-body">{{detail.content}}</view>
+      </view>
+    </view>
+    
+    <view class="detail-author">
+      <text class="author-icon">👤</text>
+      发布者：{{detail.author}}
+    </view>
+  </view>
+</view>

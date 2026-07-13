@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "健康管理",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "家属端",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "family-tab-bar": "../../../components/family-tab-bar/family-tab-bar",
+    "custom-navbar": "../../../components/custom-navbar/custom-navbar"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

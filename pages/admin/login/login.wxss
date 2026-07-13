@@ -1,0 +1,466 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 20rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  margin-top: 100rpx;
+}
+
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+  background-color: #4CAF50;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 500rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background-color: #fafafa;
+}
+
+.input:focus {
+  border-color: #4CAF50;
+  background-color: #fff;
+}
+
+.login-button {
+  width: 100%;
+  height: 80rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  background-color: #4CAF50;
+  border-radius: 10rpx;
+  margin-top: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.login-button::after {
+  border-radius: 10rpx;
+}
+
+.tips {
+  text-align: center;
+}
+
+.tip-text {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+/* 加载状态样式 */
+.login-button[loading] {
+  opacity: 0.8;
+}
+
+/* 错误提示样式 */
+.error-message {
+  color: #f44336;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 320px) {
+  .login-container {
+    padding: 30rpx 16rpx;
+  }
+  
+  .login-header {
+    margin-top: 40rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .logo {
+    width: 100rpx;
+    height: 100rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .logo-text {
+    font-size: 36rpx;
+  }
+  
+  .title {
+    font-size: 28rpx;
+  }
+  
+  .subtitle {
+    font-size: 20rpx;
+  }
+  
+  .login-form {
+    padding: 24rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 24rpx;
+  }
+  
+  .label {
+    font-size: 24rpx;
+    margin-bottom: 8rpx;
+  }
+  
+  .input {
+    height: 70rpx;
+    font-size: 24rpx;
+    padding: 0 16rpx;
+  }
+  
+  .login-button {
+    height: 70rpx;
+    font-size: 28rpx;
+    margin-top: 16rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .tip-text {
+    font-size: 20rpx;
+  }
+  
+  .error-message {
+    font-size: 20rpx;
+    margin-bottom: 16rpx;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  .login-container {
+    padding: 35rpx 18rpx;
+  }
+  
+  .login-header {
+    margin-top: 60rpx;
+    margin-bottom: 50rpx;
+  }
+  
+  .logo {
+    width: 120rpx;
+    height: 120rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .logo-text {
+    font-size: 40rpx;
+  }
+  
+  .title {
+    font-size: 32rpx;
+  }
+  
+  .subtitle {
+    font-size: 22rpx;
+  }
+  
+  .login-form {
+    padding: 28rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 26rpx;
+  }
+  
+  .label {
+    font-size: 26rpx;
+    margin-bottom: 9rpx;
+  }
+  
+  .input {
+    height: 75rpx;
+    font-size: 26rpx;
+    padding: 0 18rpx;
+  }
+  
+  .login-button {
+    height: 75rpx;
+    font-size: 30rpx;
+    margin-top: 18rpx;
+    margin-bottom: 26rpx;
+  }
+  
+  .tip-text {
+    font-size: 22rpx;
+  }
+  
+  .error-message {
+    font-size: 22rpx;
+    margin-bottom: 18rpx;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  .login-container {
+    padding: 40rpx 20rpx;
+  }
+  
+  .login-header {
+    margin-top: 80rpx;
+    margin-bottom: 60rpx;
+  }
+  
+  .logo {
+    width: 140rpx;
+    height: 140rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .logo-text {
+    font-size: 44rpx;
+  }
+  
+  .title {
+    font-size: 34rpx;
+  }
+  
+  .subtitle {
+    font-size: 24rpx;
+  }
+  
+  .login-form {
+    padding: 32rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 28rpx;
+  }
+  
+  .label {
+    font-size: 28rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .input {
+    height: 80rpx;
+    font-size: 28rpx;
+    padding: 0 20rpx;
+  }
+  
+  .login-button {
+    height: 80rpx;
+    font-size: 32rpx;
+    margin-top: 20rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .tip-text {
+    font-size: 24rpx;
+  }
+  
+  .error-message {
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 767px) {
+  .login-container {
+    padding: 45rpx 22rpx;
+  }
+  
+  .login-header {
+    margin-top: 100rpx;
+    margin-bottom: 70rpx;
+  }
+  
+  .logo {
+    width: 160rpx;
+    height: 160rpx;
+    margin-bottom: 32rpx;
+  }
+  
+  .logo-text {
+    font-size: 48rpx;
+  }
+  
+  .title {
+    font-size: 36rpx;
+  }
+  
+  .subtitle {
+    font-size: 26rpx;
+  }
+  
+  .login-form {
+    padding: 36rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 32rpx;
+  }
+  
+  .label {
+    font-size: 30rpx;
+    margin-bottom: 12rpx;
+  }
+  
+  .input {
+    height: 85rpx;
+    font-size: 30rpx;
+    padding: 0 22rpx;
+  }
+  
+  .login-button {
+    height: 85rpx;
+    font-size: 34rpx;
+    margin-top: 24rpx;
+    margin-bottom: 32rpx;
+  }
+  
+  .tip-text {
+    font-size: 26rpx;
+  }
+  
+  .error-message {
+    font-size: 26rpx;
+    margin-bottom: 24rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .login-container {
+    padding: 50rpx 24rpx;
+  }
+  
+  .login-header {
+    margin-top: 120rpx;
+    margin-bottom: 80rpx;
+  }
+  
+  .logo {
+    width: 180rpx;
+    height: 180rpx;
+    margin-bottom: 36rpx;
+  }
+  
+  .logo-text {
+    font-size: 52rpx;
+  }
+  
+  .title {
+    font-size: 38rpx;
+  }
+  
+  .subtitle {
+    font-size: 28rpx;
+  }
+  
+  .login-form {
+    padding: 40rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 36rpx;
+  }
+  
+  .label {
+    font-size: 32rpx;
+    margin-bottom: 14rpx;
+  }
+  
+  .input {
+    height: 90rpx;
+    font-size: 32rpx;
+    padding: 0 24rpx;
+  }
+  
+  .login-button {
+    height: 90rpx;
+    font-size: 36rpx;
+    margin-top: 28rpx;
+    margin-bottom: 36rpx;
+  }
+  
+  .tip-text {
+    font-size: 28rpx;
+  }
+  
+  .error-message {
+    font-size: 28rpx;
+    margin-bottom: 28rpx;
+  }
+}
+
+/* 返回首页按钮样式 */
+.home-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.home-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.home-icon {
+  font-size: 36rpx;
+  color: #fff;
+}

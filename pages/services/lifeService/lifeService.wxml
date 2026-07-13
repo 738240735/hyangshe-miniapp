@@ -1,0 +1,185 @@
+<!-- pages/lifeService/lifeService.wxml -->
+<custom-navbar title="生活服务" show-back="true" backgroundColor="#4CAF50"></custom-navbar>
+
+<view class="container font-size-{{fontSize}}">
+  <!-- 服务商品选择 -->
+  <view wx:if="{{showOrderList}}" class="section">
+    <view class="section-header">
+      <view class="section-title">选择服务商品</view>
+    </view>
+    <view class="service-types-grid">
+      <view 
+        class="service-type-item" 
+        wx:for="{{serviceTypes}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectService"
+      >
+        <view class="service-icon">{{item.icon}}</view>
+        <view class="service-info">
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-desc">{{item.desc}}</view>
+        </view>
+        <view class="service-arrow">→</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view wx:if="{{showProductList}}" class="section">
+    <view class="section-header">
+      <view class="section-title">选择{{selectedService ? selectedService.name : '商品'}}</view>
+      <view class="back-btn" bindtap="backToServiceTypes">
+        <text>返回 →</text>
+      </view>
+    </view>
+    <view wx:if="{{products.length === 0}}" class="empty-state">
+      <view class="empty-icon">🛍️</view>
+      <view class="empty-text">暂无商品</view>
+      <view class="empty-hint">该服务类型下还没有添加商品</view>
+    </view>
+    <view wx:else class="products-list">
+      <view 
+        class="product-item" 
+        wx:for="{{products}}" 
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="selectProduct"
+        wx:if="{{(item.category || 'housekeeping') === selectedService.id}}"
+      >
+        <view class="product-info">
+          <view class="product-icon">
+            {{(item.category || 'housekeeping') === 'housekeeping' ? '🏠' : (item.category || 'housekeeping') === 'meal' ? '🍜' : (item.category || 'housekeeping') === 'repair' ? '🔧' : '👨‍⚕️'}}
+          </view>
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-desc">{{item.description}}</view>
+          <view class="product-price">¥{{item.price}}</view>
+        </view>
+        <view class="product-arrow">→</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单表单 -->
+  <view wx:if="{{showOrderForm}}" class="order-form-section card">
+    <view class="form-header">
+      <view class="form-title">预约{{selectedProduct ? selectedProduct.name : '服务'}}</view>
+      <view class="back-btn" bindtap="backToProductList">
+        <text>返回</text>
+      </view>
+    </view>
+    
+    <view class="form-content">
+      <view class="form-item">
+        <view class="form-label">服务商品</view>
+        <view class="form-value">{{selectedProduct ? selectedProduct.name : '请选择服务商品'}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">服务价格</view>
+        <view class="form-value price-value">¥{{selectedProduct ? selectedProduct.price : '0'}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">服务日期</view>
+        <picker mode="date" value="{{selectedDate}}" bindchange="bindDateChange" start="{{currentDate}}">
+          <view class="form-picker">{{selectedDate ? selectedDate : '请选择日期'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">服务时间</view>
+        <picker mode="time" value="{{selectedTime}}" bindchange="bindTimeChange">
+          <view class="form-picker">{{selectedTime ? selectedTime : '请选择时间'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">服务地址</view>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请输入服务地址" 
+          value="{{address}}" 
+          bindinput="inputAddress"
+          maxlength="200"
+        />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">备注说明</view>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请输入备注信息（可选）" 
+          value="{{notes}}" 
+          bindinput="inputNotes"
+          maxlength="200"
+        />
+      </view>
+      
+      <view class="submit-btn" bindtap="handlePayment">
+        <text>确定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view wx:if="{{showOrderList}}" class="section">
+    <view class="section-header">
+      <view class="section-title">我的订单</view>
+    </view>
+    <view wx:if="{{orders.length === 0}}" class="empty-state">
+      <view class="empty-icon">📋</view>
+      <view class="empty-text">暂无订单</view>
+      <view class="empty-hint">您还没有预约任何服务</view>
+    </view>
+    <view wx:else class="orders-list">
+      <view class="order-item" wx:for="{{orders}}" wx:key="_id">
+        <view class="order-header">
+          <view class="order-service">{{item.serviceType}}</view>
+          <view class="order-status" style="background-color: {{item.status === 'pending' ? '#FFF3E0' : item.status === 'processing' ? '#E3F2FD' : item.status === 'completed' ? '#E8F5E9' : '#F5F5F5'}}; color: {{item.status === 'pending' ? '#FF9800' : item.status === 'processing' ? '#2196F3' : item.status === 'completed' ? '#4CAF50' : '#666'}}">
+            {{item.status === 'pending' ? '待处理' : item.status === 'processing' ? '处理中' : item.status === 'completed' ? '已完成' : '已取消'}}
+          </view>
+        </view>
+        <view class="order-payment">
+          <view class="payment-status" style="color: {{item.paymentStatus === 'paid' ? '#4CAF50' : '#FF9800'}}">
+            {{item.paymentStatus === 'paid' ? '已支付' : '未支付'}}
+          </view>
+          <view class="payment-amount">
+            ¥{{item.amount || 0}}
+          </view>
+        </view>
+        <view class="order-content">
+          <view class="order-info">
+            <view class="info-icon">🕒</view>
+            <view class="info-content">
+              <view class="info-label">服务时间</view>
+              <view class="info-value">{{item.serviceDate}} {{item.serviceTime}}</view>
+            </view>
+          </view>
+          <view class="order-info">
+            <view class="info-icon">📍</view>
+            <view class="info-content">
+              <view class="info-label">服务地址</view>
+              <view class="info-value">{{item.address}}</view>
+            </view>
+          </view>
+          <view class="order-info" wx:if="{{item.notes}}">
+            <view class="info-icon">📝</view>
+            <view class="info-content">
+              <view class="info-label">备注</view>
+              <view class="info-value">{{item.notes}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="order-footer">
+          <view class="order-time">{{item.createdAt || ''}}</view>
+          <view wx:if="{{item.status === 'pending'}}" class="order-actions">
+            <view class="cancel-btn" data-id="{{item._id}}" bindtap="cancelOrder">
+              <text>取消订单</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+<!--pages/admin/content-detail/content-detail.wxml-->
+<view class="container">
+  <view class="header">
+    <button class="back-btn" bindtap="navigateBack">
+      <text>←</text>
+    </button>
+    <text class="title">{{content ? getTypeText(content.type) : '内容详情'}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:else class="content-container">
+    <view wx:if="{{content}}" class="content">
+      <text class="content-title">{{content.title}}</text>
+      
+      <view class="content-meta">
+        <text class="meta-item">作者: {{content.author || '管理员'}}</text>
+        <text class="meta-item">发布时间: {{formatTime(content.createdAt)}}</text>
+        <text class="meta-item">{{getTypeText(content.type)}}</text>
+      </view>
+
+      <view class="content-body">
+        <text class="content-text">{{content.content}}</text>
+      </view>
+
+          </view>
+    
+    <view wx:else class="empty-content">
+      <text>内容不存在</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,110 @@
+<!-- pages/admin/admin-logs/admin-logs.wxml -->
+<view class="admin-logs-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">操作日志</text>
+    <view class="back-btn" bindtap="navigateBack">
+      <text>返回</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" class="search-icon"/>
+      <input 
+        placeholder="搜索操作类型或内容" 
+        value="{{searchValue}}"
+        bindinput="handleSearch"
+        class="input"
+      />
+      <text wx:if="{{searchValue}}" class="clear-btn" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{typeFilter === 'all' ? 'active' : ''}}"
+      data-type="all"
+      bindtap="handleTypeFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-tab {{typeFilter === 'login' ? 'active' : ''}}"
+      data-type="login"
+      bindtap="handleTypeFilter"
+    >
+      登录
+    </view>
+    <view 
+      class="filter-tab {{typeFilter === 'operation' ? 'active' : ''}}"
+      data-type="operation"
+      bindtap="handleTypeFilter"
+    >
+      操作
+    </view>
+  </view>
+
+  <!-- 日志列表 -->
+  <view class="logs-list">
+    <block wx:if="{{filteredLogs.length > 0}}">
+      <view 
+        wx:for="{{filteredLogs}}" 
+        wx:key="_id"
+        class="log-item"
+      >
+        <view class="log-header">
+          <view class="log-type-badge {{getTypeClass(item.type)}}">
+            {{getTypeText(item.type)}}
+          </view>
+          <view class="log-time">{{item.timestamp ? formatTime(item.timestamp) : formatTime(item.createdAt)}}</view>
+        </view>
+        <view class="log-content">
+          <text class="log-action">{{item.action}}</text>
+          <text class="log-detail">{{item.detail}}</text>
+        </view>
+        <view class="log-footer">
+          <view class="log-admin">
+            <icon type="user" size="12" color="#999"/>
+            <text class="admin-text">{{item.adminUsername || '未知管理员'}}</text>
+          </view>
+          <view class="log-ip" wx:if="{{item.ip}}">
+            <icon type="location" size="12" color="#999"/>
+            <text class="ip-text">{{item.ip}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <icon type="info" size="48" color="#999"/>
+      <text class="empty-text">暂无操作日志</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 分页 -->
+  <view wx:if="{{!loading && filteredLogs.length > 0}}" class="pagination">
+    <button 
+      class="page-btn" 
+      bindtap="handlePrevPage"
+      disabled="{{currentPage === 1}}"
+    >
+      上一页
+    </button>
+    <text class="page-info">第 {{currentPage}} 页，共 {{totalPages}} 页</text>
+    <button 
+      class="page-btn" 
+      bindtap="handleNextPage"
+      disabled="{{currentPage === totalPages}}">
+      下一页
+    </button>
+  </view>
+
+</view>

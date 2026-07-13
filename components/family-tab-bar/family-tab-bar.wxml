@@ -1,0 +1,10 @@
+<view class="family-tab-bar">
+  <view bindtap="gotoHome" class="nav-item {{activeTab === 'home' ? 'active' : ''}}">
+    <text class="nav-icon">🏠</text>
+    <text class="nav-text">首页</text>
+  </view>
+  <view bindtap="gotoProfile" class="nav-item {{activeTab === 'profile' ? 'active' : ''}}">
+    <text class="nav-icon">👤</text>
+    <text class="nav-text">我的</text>
+  </view>
+</view>
